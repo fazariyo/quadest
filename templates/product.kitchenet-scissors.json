@@ -1,0 +1,140 @@
+{
+  "sections": {
+    "main": {
+      "type": "kitchenet-product",
+      "blocks": {
+        "cut": {
+          "type": "question",
+          "settings": {
+            "question": "What can I cut?",
+            "answer": "<p>Try tender salad leaves, chives, parsley, dill, mint and the green tops of spring onions. Work in small bunches and use a knife for hard vegetables and thick stems.</p>"
+          }
+        },
+        "included": {
+          "type": "question",
+          "settings": {
+            "question": "What's included?",
+            "answer": "<p>Choose one, two or three pairs of five-blade herb scissors. Pick blue or green for each pair. Keep one for your kitchen and give the others as housewarming gifts.</p>"
+          }
+        },
+        "clean": {
+          "type": "question",
+          "settings": {
+            "question": "How do I clean them?",
+            "answer": "<p>Rinse after use, hand wash with mild soap and dry thoroughly. Use a small brush to loosen herbs between the blades. Keep fingers away from the cutting edges.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "cut",
+        "included",
+        "clean"
+      ],
+      "settings": {}
+    },
+    "features": {
+      "type": "kitchenet-features",
+      "blocks": {
+        "blades": {
+          "type": "feature",
+          "settings": {
+            "icon": "box",
+            "heading": "Five parallel blades",
+            "text": "Cut a row of herb strips with each squeeze."
+          }
+        },
+        "herbs": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "heading": "For fresh herbs",
+            "text": "Snip chives, parsley and spring onions into meals."
+          }
+        },
+        "steel": {
+          "type": "feature",
+          "settings": {
+            "icon": "leather",
+            "heading": "Stainless steel",
+            "text": "Five blades are made from stainless steel."
+          }
+        }
+      },
+      "block_order": [
+        "blades",
+        "herbs",
+        "steel"
+      ],
+      "settings": {}
+    },
+    "split_cutting": {
+      "type": "kitchenet-split",
+      "settings": {
+        "fallback_photo": "2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg",
+        "image_alt": "Kitchenet five-blade scissors cutting red pepper over chopped spring onions",
+        "image_position": "left",
+        "heading": "Five-blade cutting",
+        "text": "The parallel blades snip a row of even strips with each squeeze, ready to add to dishes."
+      }
+    },
+    "split_steel": {
+      "type": "kitchenet-split",
+      "settings": {
+        "fallback_photo": "7_2af5d416-130b-4447-80d8-fe574c8d59bf_trans.jpg",
+        "image_alt": "Blue Kitchenet prep scissors with a blade cover and cleaning comb. Dimensions 19.5 × 7.5 cm, weight approximately 142 g.",
+        "image_position": "right",
+        "heading": "Stainless steel blades",
+        "text": "The five blades are made from stainless steel. The scissors are supplied as one piece."
+      }
+    },
+    "quote": {
+      "type": "kitchenet-quote",
+      "settings": {
+        "text": "Snip fresh herbs straight onto your favorite dishes."
+      }
+    },
+    "videos": {
+      "type": "kitchenet-videos",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "label": "Green herb scissors snip spring onions over noodles and dill into a bowl. A comb clears the blades.",
+            "fallback_photo": "f0e8ee1f-c649-48ab-94ed-33b915149e7d.jpg"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "label": "Five blades slice red pepper, celery and cabbage over salad bowls.",
+            "fallback_photo": "2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "label": "A comb releases herbs onto potatoes, then the scissors cut peppers, spring onions and cabbage.",
+            "fallback_photo": "hf_20261214_125432_e6025e7e-6418-4565-bc00-1f9912b74f3a.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "heading": "Fresh prep in seconds",
+        "text": "See how easy it is to add fresh ingredients to your everyday meals."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "features",
+    "split_cutting",
+    "split_steel",
+    "quote",
+    "videos"
+  ]
+}

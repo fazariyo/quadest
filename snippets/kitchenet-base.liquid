@@ -1,0 +1,60 @@
+{% doc %}
+  Colours, headings and carousel dots shared by the Kitchenet sections.
+{% enddoc %}
+
+{% stylesheet %}
+  .kn {
+    --kn-ink: rgb(15 15 15);
+    --kn-paper: rgb(249 249 249);
+    --kn-deep: rgb(24 42 31);
+    --kn-accent: rgb(44 101 65);
+    --kn-help: rgb(70 91 76);
+    --kn-tint: rgb(239 245 236);
+    --kn-tint-line: rgb(223 233 219);
+    --kn-muted: rgb(69 77 71);
+    --kn-band: #ebecee;
+    --kn-line: rgb(15 15 15 / 0.16);
+
+    color: var(--kn-ink);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .kn-heading {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: normal;
+    text-wrap: balance;
+  }
+
+  .kn-dots {
+    display: flex;
+    justify-content: center;
+  }
+
+  .kn-dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .kn-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(128 128 128);
+  }
+
+  .kn-dot[aria-current]::before {
+    background: var(--kn-ink);
+  }
+{% endstylesheet %}

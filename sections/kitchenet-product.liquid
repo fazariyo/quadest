@@ -1,0 +1,1122 @@
+{% render 'kitchenet-base' %}
+
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign color_option = product.options_by_name['Color']
+  assign color_index = color_option.position | default: 1 | minus: 1
+  assign current_color = current.options[color_index]
+
+  # Each bundle is its own product, so checkout charges the bundle price.
+  assign bundle_2 = section.settings.bundle_2
+  if bundle_2 == blank
+    assign bundle_2 = all_products['kitchenet-5-blade-herb-scissors-2-pairs']
+  endif
+  assign bundle_3 = section.settings.bundle_3
+  if bundle_3 == blank
+    assign bundle_3 = all_products['kitchenet-5-blade-herb-scissors-3-pairs']
+  endif
+
+  assign hero_sizes = '(min-width: 1520px) 772px, (min-width: 750px) 50vw, 100vw'
+  # Slide 1 is the selected colour. Every photo not tied to a colour follows it.
+  assign slide_total = 1
+  for image in product.images
+    unless image.attached_to_variant? or image.id == product.featured_image.id
+      assign slide_total = slide_total | plus: 1
+    endunless
+  endfor
+  assign use_bundled_photos = false
+  if product.images.size == 0
+    assign use_bundled_photos = true
+  endif
+
+  if use_bundled_photos
+    assign slide_total = 5
+  endif
+-%}
+
+<script src="{{ 'kitchenet-product.js' | asset_url }}" type="module"></script>
+
+<kitchenet-product
+  class="kn kn-product"
+  id="kitchenet-product-{{ section.id }}"
+  data-product-id="{{ product.id }}"
+>
+  <div class="kn-product__gallery">
+    <div class="kn-gallery" role="group" aria-roledescription="carousel" aria-label="Product photos">
+      <div class="kn-gallery__track" data-track tabindex="0" aria-label="Product photos">
+        <div class="kn-gallery__slide">
+          {%- for value in color_option.values -%}
+            {%- liquid
+              assign hero_image = blank
+              for variant in product.variants
+                if variant.options[color_index] == value
+                  assign hero_image = variant.image
+                  break
+                endif
+              endfor
+              assign hero_asset = blank
+              if use_bundled_photos
+                assign hero_asset = 'hf_20261214_125654_2f3f7abb-b8ee-4e8c-88c6-e5af21cf8352.jpg'
+                assign hero_alt = 'Light blue Kitchenet 5-Blade Prep Scissors with a matching cleaning comb and chopped chives.'
+                if value == 'Green'
+                  assign hero_asset = 'hf_20261214_125432_e6025e7e-6418-4565-bc00-1f9912b74f3a.jpg'
+                  assign hero_alt = 'Green Kitchenet 5-Blade Prep Scissors with a matching cleaning comb and chopped chives.'
+                endif
+              else
+                assign hero_image = hero_image | default: product.featured_image
+                assign hero_alt = product.title | append: ', ' | append: value
+              endif
+              assign hero_loading = 'lazy'
+              if value == current_color
+                assign hero_loading = 'eager'
+              endif
+            -%}
+            <div
+              data-hero="{{ value | escape }}"
+              {% if value != current_color %}
+                hidden
+              {% endif %}
+            >
+              {% render 'kitchenet-image',
+                image: hero_image,
+                asset: hero_asset,
+                alt: hero_alt,
+                sizes: hero_sizes,
+                loading: hero_loading
+              %}
+            </div>
+          {%- else -%}
+            {% render 'kitchenet-image',
+              image: product.featured_image,
+              alt: product.title,
+              sizes: hero_sizes,
+              loading: 'eager'
+            %}
+          {%- endfor -%}
+        </div>
+        {%- if use_bundled_photos -%}
+          <div class="kn-gallery__slide">
+            {% render 'kitchenet-image',
+              asset: 'f0e8ee1f-c649-48ab-94ed-33b915149e7d.jpg',
+              alt: 'Close-up of parallel herb scissor blades slicing spring onions'
+            %}
+          </div>
+          <div class="kn-gallery__slide">
+            {% render 'kitchenet-image',
+              asset: '8_7be559c5-7bd2-4f16-a365-5e767d39ed32.jpg',
+              alt: 'Kitchenet 5-Blade Prep Scissors'
+            %}
+          </div>
+          <div class="kn-gallery__slide">
+            {% render 'kitchenet-image',
+              asset: '2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg',
+              alt: 'Kitchenet five-blade scissors cutting red pepper over chopped spring onions'
+            %}
+          </div>
+          <div class="kn-gallery__slide">
+            {% render 'kitchenet-image',
+              asset: '6_a08c4b7a-d94d-4215-bb27-de864b7d6b84_trans.jpg',
+              alt: 'Green Kitchenet prep scissors with a blade cover and cleaning comb. Dimensions 19.5 × 7.5 cm, weight approximately 142 g.'
+            %}
+          </div>
+        {%- else -%}
+          {%- for image in product.images -%}
+            {%- unless image.attached_to_variant? or image.id == product.featured_image.id -%}
+              <div class="kn-gallery__slide">
+                {% render 'kitchenet-image', image: image, alt: product.title, sizes: hero_sizes %}
+              </div>
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {%- if slide_total > 1 -%}
+        <button type="button" class="kn-gallery__arrow kn-gallery__arrow--prev" data-prev aria-label="Previous photo">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+        </button>
+        <button type="button" class="kn-gallery__arrow kn-gallery__arrow--next" data-next aria-label="Next photo">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+        </button>
+        <div class="kn-dots kn-gallery__dots">
+          {%- for i in (1..slide_total) -%}
+            <button
+              type="button"
+              class="kn-dot"
+              data-dot="{{ forloop.index0 }}"
+              aria-label="Show photo {{ i }} of {{ slide_total }}"
+              {% if forloop.first %}
+                aria-current="true"
+              {% endif %}
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="kn-product__info">
+    <h1 class="kn-heading">{{ product.title | escape }}</h1>
+
+    <p class="kn-price" data-single-only>
+      <span class="visually-hidden">Price</span>
+      <span data-price>{{ current.price | money }}</span>
+      {%- if current.compare_at_price > current.price -%}
+        <span class="visually-hidden">Regular price</span>
+        <s>{{ current.compare_at_price | money }}</s>
+      {%- endif -%}
+    </p>
+
+    {% form 'product', product, class: 'kn-form', data-kn-form: '', novalidate: 'novalidate' %}
+      <input type="hidden" name="id" value="{{ current.id }}">
+      <input type="hidden" name="quantity" value="1">
+
+      <fieldset class="kn-sets">
+        <legend class="kn-sets__label">{{ section.settings.set_label | escape }}</legend>
+        <div class="kn-sets__grid">
+          <label class="kn-set">
+            <input type="radio" name="kn-set" value="1" data-set checked form="kn-ui-{{ section.id }}">
+            <span class="kn-set__card">
+              <span class="kn-set__name">1 pair</span>
+              <span class="kn-set__price">{{ current.price | money }}</span>
+              {%- if current.compare_at_price > current.price -%}
+                <s class="kn-set__note">{{ current.compare_at_price | money }}</s>
+              {%- endif -%}
+            </span>
+          </label>
+          {%- for count in (2..3) -%}
+            {%- liquid
+              assign bundle = bundle_2
+              if count == 3
+                assign bundle = bundle_3
+              endif
+            -%}
+            {%- if bundle != blank -%}
+              {%- assign bundle_price = bundle.selected_or_first_available_variant.price -%}
+              {%- assign saving = current.price | times: count | minus: bundle_price -%}
+              <label class="kn-set">
+                <input type="radio" name="kn-set" value="{{ count }}" data-set form="kn-ui-{{ section.id }}">
+                <span class="kn-set__card">
+                  <span class="kn-set__name">{{ count }} pairs</span>
+                  <span class="kn-set__price">{{ bundle_price | money }}</span>
+                  {%- if saving > 0 -%}
+                    <span class="kn-set__note">Save {{ saving | money }}</span>
+                  {%- endif -%}
+                </span>
+              </label>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if request.design_mode and bundle_2 == blank or request.design_mode and bundle_3 == blank -%}
+          <p class="kn-editor-note">
+            Only visible in the editor: choose the 2-pair and 3-pair products in this section's settings to show their
+            cards.
+          </p>
+        {%- endif -%}
+        {%- if section.settings.set_help != blank -%}
+          <p class="kn-sets__help">{{ section.settings.set_help | escape }}</p>
+        {%- endif -%}
+      </fieldset>
+
+      <div class="kn-options" data-single-only>
+        {%- for option in product.options_with_values -%}
+          {%- if option.name == color_option.name -%}
+            <label class="kn-options__label" for="kn-color-{{ section.id }}">{{ option.name | escape }}</label>
+            <span class="kn-select">
+              <select id="kn-color-{{ section.id }}" data-color form="kn-ui-{{ section.id }}">
+                {%- for value in option.values -%}
+                  <option
+                    value="{{ value | escape }}"
+                    {% if value == current_color %}
+                      selected
+                    {% endif %}
+                  >
+                    {{- value | escape -}}
+                  </option>
+                {%- endfor -%}
+              </select>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4.5 7.5 5.5 5.5 5.5-5.5"/></svg>
+            </span>
+          {%- elsif option.values.size == 1 -%}
+            <p class="kn-options__fixed">
+              <span>{{ option.name | escape }}</span>
+              {{ option.values.first | escape }}
+            </p>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="kn-pairs" data-pairs hidden>
+        <p class="kn-pairs__label">Choose a color for each pair</p>
+        {%- for pair in (1..3) -%}
+          <fieldset class="kn-pair" data-pair>
+            <legend class="visually-hidden">Color for pair {{ pair }}</legend>
+            <span class="kn-pair__name" aria-hidden="true">Pair {{ pair }}</span>
+            {%- for value in color_option.values -%}
+              <label class="kn-pill">
+                <input
+                  type="radio"
+                  name="kn-pair-{{ pair }}"
+                  value="{{ value | escape }}"
+                  form="kn-ui-{{ section.id }}"
+                  {% if forloop.first %}
+                    checked
+                  {% endif %}
+                >
+                <span class="kn-pill__face">
+                  <span class="kn-pill__dot kn-pill__dot--{{ value | handleize }}"></span>
+                  {{- value | escape -}}
+                </span>
+              </label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endfor -%}
+      </div>
+
+      <div class="kn-buy">
+        <button
+          type="submit"
+          class="kn-button"
+          data-add
+          {% unless current.available %}
+            disabled
+          {% endunless %}
+        >
+          <span class="kn-button__icon" aria-hidden="true">{{ 'icon-add-to-cart.svg' | inline_asset_content }}</span>
+          <span data-add-label>
+            {%- if current.available -%}
+              {{- 'actions.add_to_cart' | t -}}
+            {%- else -%}
+              {{- 'content.product_badge_sold_out' | t -}}
+            {%- endif -%}
+          </span>
+        </button>
+        <p class="kn-error" data-error role="alert" hidden></p>
+        <div class="kn-express" data-single-only>{{ form | payment_button }}</div>
+      </div>
+    {% endform %}
+    {%- comment -%} The pickers belong to this empty form so they are never posted to the cart. {%- endcomment -%}
+    <form id="kn-ui-{{ section.id }}" hidden></form>
+
+    <div class="kn-shipping">
+      <div class="kn-shipping__head">
+        <svg viewBox="0 0 20 20" width="22" height="22" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'truck' %}</svg>
+        <div>
+          <p class="kn-shipping__title">{{ section.settings.shipping_title | escape }}</p>
+          <p class="kn-shipping__region">{{ section.settings.shipping_region | escape }}</p>
+        </div>
+      </div>
+      <dl class="kn-shipping__times">
+        <div>
+          <dt>Processing</dt>
+          <dd>{{ section.settings.processing | escape }}</dd>
+        </div>
+        <div>
+          <dt>Transit time</dt>
+          <dd>{{ section.settings.transit | escape }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <p class="kn-returns">
+      {{ section.settings.returns | escape }}
+      <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">View return policy</a>
+    </p>
+
+    <div class="kn-description">
+      {{ section.settings.description }}
+      {% render 'kitchenet-image',
+        image: section.settings.description_image,
+        asset: 'f0e8ee1f-c649-48ab-94ed-33b915149e7d.jpg',
+        alt: 'Five parallel stainless steel blades snipping spring onions into small rings',
+        class: 'kn-description__image'
+      %}
+      <h3 class="kn-heading">{{ section.settings.story_heading | escape }}</h3>
+      {{ section.settings.story_text }}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="kn-faq">
+        {%- for block in section.blocks -%}
+          <details class="kn-faq__item" {{ block.shopify_attributes }}>
+            <summary>
+              {{ block.settings.question | escape }}
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4.5 7.5 5.5 5.5 5.5-5.5"/></svg>
+            </summary>
+            <div class="kn-faq__answer">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="kn-sticky" data-sticky role="region" aria-label="Quick add to cart" inert>
+    <div class="kn-sticky__thumb">
+      {%- for value in color_option.values -%}
+        {%- liquid
+          assign thumb_image = blank
+          for variant in product.variants
+            if variant.options[color_index] == value
+              assign thumb_image = variant.image
+              break
+            endif
+          endfor
+          assign thumb_asset = blank
+          if use_bundled_photos
+            assign thumb_asset = 'hf_20261214_125654_2f3f7abb-b8ee-4e8c-88c6-e5af21cf8352.jpg'
+            if value == 'Green'
+              assign thumb_asset = 'hf_20261214_125432_e6025e7e-6418-4565-bc00-1f9912b74f3a.jpg'
+            endif
+          else
+            assign thumb_image = thumb_image | default: product.featured_image
+          endif
+        -%}
+        <div
+          data-sticky-image="{{ value | escape }}"
+          aria-hidden="true"
+          {% if value != current_color %}
+            hidden
+          {% endif %}
+        >
+          {% render 'kitchenet-image', image: thumb_image, asset: thumb_asset, sizes: '52px' %}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="kn-sticky__text">
+      <p class="kn-sticky__title">{{ product.title | escape }}</p>
+      <p class="kn-sticky__variant" data-sticky-variant>{{ current.title | escape }}</p>
+    </div>
+    <p class="kn-sticky__price">
+      <span data-sticky-price>{{ current.price | money }}</span>
+      <s data-sticky-compare>
+        {%- if current.compare_at_price > current.price -%}
+          {{- current.compare_at_price | money -}}
+        {%- endif -%}
+      </s>
+    </p>
+    <button type="button" class="kn-button" data-sticky-add>
+      <span class="kn-button__icon" aria-hidden="true">{{ 'icon-add-to-cart.svg' | inline_asset_content }}</span>
+      <span data-sticky-label>{{ 'actions.add_to_cart' | t }}</span>
+    </button>
+  </div>
+
+  <script type="application/json" data-product-json>
+    {
+      "labels": {
+        "add": {{ 'actions.add_to_cart' | t | json }},
+        "soldOut": {{ 'content.product_badge_sold_out' | t | json }}
+      },
+      "sets": [
+        {
+          "count": 1,
+          "variants": [
+            {%- for variant in product.variants -%}
+              {
+                "id": {{ variant.id }},
+                "title": {{ variant.title | json }},
+                "color": {{ variant.options[color_index] | json }},
+                "available": {{ variant.available }},
+                "price": {{ variant.price | money | strip_html | json }},
+                "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | strip_html | json }}{% else %}null{% endif %}
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }
+        {%- for count in (2..3) -%}
+          {%- liquid
+            assign bundle = bundle_2
+            if count == 3
+              assign bundle = bundle_3
+            endif
+            assign separate_total = current.price | times: count
+          -%}
+          {%- if bundle != blank -%}
+            , {
+              "count": {{ count }},
+              "variants": [
+                {%- for variant in bundle.variants -%}
+                  {
+                    "id": {{ variant.id }},
+                    "title": {{ variant.title | json }},
+                    "available": {{ variant.available }},
+                    "price": {{ variant.price | money | strip_html | json }},
+                    "compare": {% if separate_total > variant.price %}{{ separate_total | money | strip_html | json }}{% else %}null{% endif %}
+                  }{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ]
+            }
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</kitchenet-product>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% stylesheet %}
+  .kn-product *,
+  .kn-product *::before,
+  .kn-product *::after {
+    box-sizing: border-box;
+  }
+
+  .kn-product [hidden] {
+    display: none !important;
+  }
+
+  .kn-product p,
+  .kn-product dl,
+  .kn-product dd,
+  .kn-product fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  /* Layout: 466 / 376 columns with a 49px gutter at the reference viewport */
+  .kn-product {
+    display: grid;
+    gap: 28px;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding: 16px var(--page-margin) 56px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kn-product {
+      grid-template-columns: minmax(0, 466fr) minmax(0, 376fr);
+      gap: 49px;
+      align-items: start;
+      padding-block: 24px 72px;
+    }
+
+    .kn-product__gallery {
+      position: sticky;
+      top: calc(var(--header-height, 60px) + 24px);
+    }
+
+    .kn-product__info {
+      max-width: 520px;
+    }
+  }
+
+  /* Gallery */
+  .kn-gallery {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 24px;
+    background: var(--kn-band);
+  }
+
+  .kn-gallery__track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .kn-gallery__track:focus-visible {
+    outline: 2px solid var(--kn-accent);
+    outline-offset: -4px;
+    border-radius: 24px;
+  }
+
+  .kn-gallery__slide {
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .kn-gallery__slide > div {
+    height: 100%;
+  }
+
+  .kn-gallery__slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kn-gallery__arrow {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(249 249 249 / 0.82);
+    color: var(--kn-ink);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background-color 0.15s;
+  }
+
+  .kn-gallery__arrow:hover {
+    background: var(--kn-paper);
+  }
+
+  .kn-gallery__arrow--prev {
+    inset-inline-start: 12px;
+  }
+
+  .kn-gallery__arrow--next {
+    inset-inline-end: 12px;
+  }
+
+  .kn-gallery__dots {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 8px;
+    pointer-events: none;
+  }
+
+  /* Price and sets */
+  .kn-price {
+    margin-block-start: 12px !important;
+    display: flex;
+    gap: 8px;
+  }
+
+  .kn-price s,
+  .kn-sticky s {
+    color: rgb(15 15 15 / 0.62);
+  }
+
+  .kn-form {
+    display: grid;
+    gap: 20px;
+    margin-block-start: 20px;
+  }
+
+  .kn-sets__label {
+    padding: 0;
+    margin-block-end: 10px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .kn-sets__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .kn-set,
+  .kn-pill {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+
+  .kn-set input,
+  .kn-pill input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .kn-set__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 89px;
+    padding: 8px 4px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--kn-line);
+    color: var(--kn-deep);
+    text-align: center;
+    line-height: 1.45;
+  }
+
+  .kn-set:hover .kn-set__card,
+  .kn-pill:hover .kn-pill__face {
+    box-shadow: inset 0 0 0 1px var(--kn-accent);
+  }
+
+  .kn-set input:checked + .kn-set__card,
+  .kn-pill input:checked + .kn-pill__face {
+    background: var(--kn-tint);
+    box-shadow: inset 0 0 0 2px var(--kn-accent);
+  }
+
+  .kn-set input:focus-visible + .kn-set__card,
+  .kn-pill input:focus-visible + .kn-pill__face,
+  .kn-product button:focus-visible,
+  .kn-select select:focus-visible,
+  .kn-faq summary:focus-visible {
+    outline: 2px solid var(--kn-accent);
+    outline-offset: 2px;
+  }
+
+  .kn-set__name {
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  .kn-set__price {
+    font-size: 0.9375rem;
+  }
+
+  .kn-set__note {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--kn-accent);
+  }
+
+  .kn-product .kn-sets__help {
+    margin-block-start: 10px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--kn-help);
+  }
+
+  .kn-product .kn-editor-note {
+    margin-block-start: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff4d6;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  /* Colour controls */
+  .kn-options {
+    display: grid;
+    gap: 8px;
+  }
+
+  .kn-select {
+    position: relative;
+    display: block;
+  }
+
+  .kn-select select {
+    width: 100%;
+    height: 48px;
+    padding-inline: 20px 44px;
+    border: 1px solid var(--kn-line);
+    border-radius: 32px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .kn-select svg {
+    position: absolute;
+    inset-inline-end: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .kn-options__fixed span {
+    margin-inline-end: 8px;
+    color: var(--kn-muted);
+  }
+
+  .kn-pairs {
+    display: grid;
+    gap: 10px;
+  }
+
+  .kn-pairs__label {
+    font-weight: 700;
+  }
+
+  .kn-pair {
+    display: grid;
+    grid-template-columns: 56px 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kn-pill__face {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border-radius: 100px;
+    box-shadow: inset 0 0 0 1px var(--kn-line);
+  }
+
+  .kn-pill__dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .kn-pill__dot--blue {
+    background: rgb(142 199 211);
+  }
+
+  .kn-pill__dot--green {
+    background: rgb(143 172 47);
+  }
+
+  /* Buttons */
+  .kn-buy {
+    display: grid;
+    gap: 10px;
+  }
+
+  .kn-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 100px;
+    background: var(--kn-ink);
+    color: var(--kn-paper);
+    font: inherit;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .kn-button:hover {
+    background: rgb(52 52 52);
+  }
+
+  .kn-button:disabled,
+  .kn-button[aria-busy] {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .kn-button__icon {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .kn-button__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .kn-error {
+    font-size: 0.875rem;
+    color: rgb(168 32 32);
+  }
+
+  .kn-express {
+    --shopify-accelerated-checkout-button-block-size: 52px;
+    --shopify-accelerated-checkout-button-border-radius: 100px;
+    --shopify-accelerated-checkout-inline-alignment: center;
+
+    text-align: center;
+  }
+
+  .kn-express:empty {
+    display: none;
+  }
+
+  .kn-express .shopify-payment-button__more-options {
+    margin-block-start: 10px;
+    text-align: center;
+    text-decoration: underline;
+  }
+
+  /* Shipping and returns */
+  .kn-shipping {
+    margin-block-start: 20px;
+    padding: 16px 18px;
+    border: 1px solid var(--kn-tint-line);
+    border-radius: 14px;
+    background: var(--kn-tint);
+    color: var(--kn-deep);
+  }
+
+  .kn-shipping__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block-end: 12px;
+    border-block-end: 1px solid var(--kn-tint-line);
+    line-height: 1.4;
+  }
+
+  .kn-shipping__head svg {
+    flex-shrink: 0;
+  }
+
+  .kn-shipping__title {
+    font-weight: 650;
+  }
+
+  .kn-shipping__region {
+    font-size: 0.875rem;
+    color: var(--kn-help);
+  }
+
+  .kn-shipping__times {
+    display: grid;
+    gap: 6px;
+    padding-block-start: 12px !important;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .kn-shipping__times div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .kn-shipping__times dd {
+    font-weight: 600;
+  }
+
+  .kn-product .kn-returns {
+    padding-block: 16px 20px;
+    border-block-end: 1px solid var(--kn-line);
+    font-size: 0.875rem;
+    color: var(--kn-muted);
+  }
+
+  .kn-returns a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Description and questions */
+  .kn-description {
+    display: grid;
+    gap: 20px;
+    padding-block: 24px;
+  }
+
+  .kn-description__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .kn-faq__item {
+    border-block-start: 1px solid var(--kn-line);
+  }
+
+  .kn-faq__item:last-child {
+    border-block-end: 1px solid var(--kn-line);
+  }
+
+  .kn-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 16px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .kn-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .kn-faq summary svg {
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .kn-faq [open] > summary svg {
+    transform: rotate(180deg);
+  }
+
+  .kn-faq__answer {
+    padding-block-end: 18px;
+  }
+
+  /* Sticky quick-add bar */
+  .kn-sticky {
+    position: fixed;
+    z-index: var(--layer-sticky, 8);
+    inset-inline: 0;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: min(600px, 100% - 24px);
+    min-height: 76px;
+    margin-inline: auto;
+    padding: 11px;
+    border-radius: 100px;
+    background: var(--kn-paper);
+    box-shadow: 0 6px 28px rgb(15 15 15 / 0.16);
+    line-height: 1.35;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.2s,
+      transform 0.2s,
+      visibility 0.2s;
+  }
+
+  .kn-sticky.is-visible {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .kn-sticky__thumb {
+    flex: 0 0 52px;
+    height: 52px;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+
+  .kn-sticky__thumb img {
+    display: block;
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+  }
+
+  .kn-sticky__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .kn-sticky__title,
+  .kn-sticky__variant {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kn-sticky__title {
+    font-weight: 500;
+  }
+
+  .kn-sticky__variant {
+    font-size: 0.8125rem;
+    color: var(--kn-muted);
+  }
+
+  .kn-sticky__price {
+    display: flex;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .kn-sticky .kn-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 749px) {
+    .kn-sticky {
+      gap: 10px;
+    }
+
+    .kn-sticky__price {
+      display: none;
+    }
+
+    .kn-sticky .kn-button {
+      padding-inline: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kn-sticky,
+    .kn-faq summary svg {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kitchenet product",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "header", "content": "Sets" },
+    { "type": "text", "id": "set_label", "label": "Label", "default": "Choose your set" },
+    {
+      "type": "product",
+      "id": "bundle_2",
+      "label": "2-pair product",
+      "info": "Leave empty to use the product with handle kitchenet-5-blade-herb-scissors-2-pairs."
+    },
+    {
+      "type": "product",
+      "id": "bundle_3",
+      "label": "3-pair product",
+      "info": "Leave empty to use the product with handle kitchenet-5-blade-herb-scissors-3-pairs."
+    },
+    {
+      "type": "text",
+      "id": "set_help",
+      "label": "Helper text",
+      "default": "Keep a pair for yourself and give one or two to friends who love to cook."
+    },
+    { "type": "header", "content": "Shipping and returns" },
+    { "type": "text", "id": "shipping_title", "label": "Heading", "default": "Free standard shipping" },
+    { "type": "text", "id": "shipping_region", "label": "Region", "default": "Estonia · EU" },
+    { "type": "text", "id": "processing", "label": "Processing", "default": "1–3 days" },
+    { "type": "text", "id": "transit", "label": "Transit time", "default": "5–13 business days" },
+    {
+      "type": "textarea",
+      "id": "returns",
+      "label": "Returns",
+      "default": "You can request a free return within 14 days of receiving the last item in your order."
+    },
+    { "type": "header", "content": "Description" },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Text",
+      "default": "<p>Fresh salads, fewer steps. Snip tender lettuce leaves into bite-sized pieces right over your bowl. Add mint, parsley or spring onions with a few more snips. With no chopping board to wash, it's easier to make a fresh, healthy lunch on a busy day.</p>"
+    },
+    { "type": "image_picker", "id": "description_image", "label": "Image" },
+    { "type": "text", "id": "story_heading", "label": "Heading", "default": "From bunch to bowl" },
+    {
+      "type": "richtext",
+      "id": "story_text",
+      "label": "Text",
+      "default": "<p>Gather a small bunch of soft herbs and pat it dry. The five stainless steel blades cut evenly spaced strips. For a finer garnish, move the bunch forward just a little between snips.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What can I cut?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Kitchenet product" }]
+}
+{% endschema %}

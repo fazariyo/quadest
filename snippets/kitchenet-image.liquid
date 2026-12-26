@@ -1,0 +1,32 @@
+{% doc %}
+  Renders an uploaded Shopify image, or a photo bundled in theme assets when none is set.
+
+  @param {object} [image] - Uploaded image. Takes precedence over the bundled asset.
+  @param {string} [asset] - File name in the assets folder, used when image is blank.
+  @param {string} [alt] - Alt text. For an uploaded image it is used only when the image has none.
+  @param {string} [sizes] - The sizes attribute.
+  @param {string} [loading] - lazy (default) or eager.
+  @param {string} [class] - CSS class.
+{% enddoc %}
+
+{%- liquid
+  assign loading = loading | default: 'lazy'
+  assign sizes = sizes | default: '(min-width: 750px) 50vw, 100vw'
+-%}
+{%- if image != blank -%}
+  {%- assign image_alt = image.alt | default: alt -%}
+  {{-
+    image
+    | image_url: width: 1600
+    | image_tag: widths: '120, 352, 500, 832, 1200, 1600', sizes: sizes, loading: loading, alt: image_alt, class: class
+  -}}
+{%- elsif asset != blank -%}
+  <img
+    src="{{ asset | asset_url }}"
+    alt="{{ alt | escape }}"
+    width="800"
+    height="800"
+    loading="{{ loading }}"
+    class="{{ class }}"
+  >
+{%- endif -%}
