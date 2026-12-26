@@ -79,7 +79,7 @@
     "split_cutting": {
       "type": "kitchenet-split",
       "settings": {
-        "fallback_photo": "red-pepper",
+        "fallback_photo": "2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg",
         "image_alt": "Kitchenet five-blade scissors cutting red pepper over chopped spring onions",
         "image_position": "left",
         "heading": "Five-blade cutting",
