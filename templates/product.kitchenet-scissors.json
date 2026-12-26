@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -70,7 +79,7 @@
     "split_cutting": {
       "type": "kitchenet-split",
       "settings": {
-        "fallback_photo": "2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg",
+        "fallback_photo": "red-pepper",
         "image_alt": "Kitchenet five-blade scissors cutting red pepper over chopped spring onions",
         "image_position": "left",
         "heading": "Five-blade cutting",
@@ -100,21 +109,21 @@
           "type": "video",
           "settings": {
             "label": "Green herb scissors snip spring onions over noodles and dill into a bowl. A comb clears the blades.",
-            "fallback_photo": "f0e8ee1f-c649-48ab-94ed-33b915149e7d.jpg"
+            "fallback_photo": "spring-onions"
           }
         },
         "v2": {
           "type": "video",
           "settings": {
             "label": "Five blades slice red pepper, celery and cabbage over salad bowls.",
-            "fallback_photo": "2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg"
+            "fallback_photo": "red-pepper"
           }
         },
         "v3": {
           "type": "video",
           "settings": {
             "label": "A comb releases herbs onto potatoes, then the scissors cut peppers, spring onions and cabbage.",
-            "fallback_photo": "hf_20261214_125432_e6025e7e-6418-4565-bc00-1f9912b74f3a.jpg"
+            "fallback_photo": "green-scissors"
           }
         }
       },

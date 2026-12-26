@@ -19,7 +19,18 @@
           </button>
         {%- else -%}
           {%- comment -%} Product photo until a video is chosen, so the live page never shows an empty frame. {%- endcomment -%}
-          {% render 'kitchenet-image', asset: block.settings.fallback_photo, sizes: '278px' %}
+          {%- liquid
+            # Setting values are limited to 50 characters, so map short names to asset files.
+            case block.settings.fallback_photo
+              when 'green-scissors'
+                assign fallback_asset = 'hf_20261214_125432_e6025e7e-6418-4565-bc00-1f9912b74f3a.jpg'
+              when 'red-pepper'
+                assign fallback_asset = '2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg'
+              else
+                assign fallback_asset = 'f0e8ee1f-c649-48ab-94ed-33b915149e7d.jpg'
+            endcase
+          -%}
+          {% render 'kitchenet-image', asset: fallback_asset, sizes: '278px' %}
           {%- if request.design_mode -%}
             <p class="kn-videos__note">Only visible in the editor: choose a video for this block.</p>
           {%- endif -%}
@@ -170,11 +181,11 @@
           "id": "fallback_photo",
           "label": "Photo when no video is chosen",
           "options": [
-            { "value": "f0e8ee1f-c649-48ab-94ed-33b915149e7d.jpg", "label": "Spring onions" },
-            { "value": "2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg", "label": "Red pepper" },
-            { "value": "hf_20261214_125432_e6025e7e-6418-4565-bc00-1f9912b74f3a.jpg", "label": "Green scissors" }
+            { "value": "spring-onions", "label": "Spring onions" },
+            { "value": "red-pepper", "label": "Red pepper" },
+            { "value": "green-scissors", "label": "Green scissors" }
           ],
-          "default": "f0e8ee1f-c649-48ab-94ed-33b915149e7d.jpg"
+          "default": "spring-onions"
         }
       ]
     }
