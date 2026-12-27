@@ -4,9 +4,11 @@
   @param {boolean} [is_drawer] - Show the button that closes the cart drawer.
 {% enddoc %}
 
+{%- capture shipping_page -%}{%- render 'quadhome-page-url', name: 'shipping' -%}{%- endcapture -%}
+{%- capture returns_page -%}{%- render 'quadhome-page-url', name: 'returns' -%}{%- endcapture -%}
 {%- liquid
-  assign shipping_url = shop.shipping_policy.url | default: pages['shipping'].url
-  assign returns_url = shop.refund_policy.url | default: pages['returns'].url
+  assign shipping_url = shop.shipping_policy.url | default: shipping_page
+  assign returns_url = shop.refund_policy.url | default: returns_page
 -%}
 <div class="kn-cart-extras">
   <p>

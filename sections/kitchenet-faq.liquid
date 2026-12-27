@@ -1,5 +1,9 @@
 {% render 'kitchenet-base' %}
 
+{%- capture page_kind -%}{%- render 'quadhome-page-kind' -%}{%- endcapture -%}
+{%- if section.settings.show_on == 'all' or section.settings.show_on == page_kind -%}
+{%- capture contact_url -%}{%- render 'quadhome-page-url', name: 'contact' -%}{%- endcapture -%}
+
 {%- capture rows -%}
     {%- for block in section.blocks -%}
       {%- if block.settings.answer != blank -%}
@@ -25,14 +29,15 @@
     {%- if section.settings.text != blank -%}
       <p>{{ section.settings.text | escape }}</p>
     {%- endif -%}
-    {%- if section.settings.contact_label != blank and pages['contact'].url != blank -%}
-      <p><a class="kn-link" href="{{ pages['contact'].url }}">{{ section.settings.contact_label | escape }}</a></p>
+    {%- if section.settings.contact_label != blank and contact_url != blank -%}
+      <p><a class="kn-link" href="{{ contact_url }}">{{ section.settings.contact_label | escape }}</a></p>
     {%- endif -%}
   </div>
   <div class="kn-faq">
     {{ rows }}
   </div>
 </div>
+{%- endif -%}
 {%- endif -%}
 
 {% stylesheet %}
@@ -63,10 +68,28 @@
 
 {% schema %}
 {
-  "name": "Kitchenet questions",
+  "name": "QuadHome questions",
   "tag": "section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": "Show on",
+      "info": "On the default page template: which page this belongs to. Hidden once that page has its own text in the Shopify admin.",
+      "options": [
+        { "value": "all", "label": "Every page" },
+        { "value": "about", "label": "About" },
+        { "value": "faq", "label": "FAQ" },
+        { "value": "shipping", "label": "Shipping" },
+        { "value": "returns", "label": "Returns" },
+        { "value": "track-order", "label": "Track order" },
+        { "value": "cookie-policy", "label": "Cookie policy" },
+        { "value": "privacy", "label": "Privacy" },
+        { "value": "terms", "label": "Terms" }
+      ],
+      "default": "all"
+    },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Good to know" },
     { "type": "textarea", "id": "text", "label": "Text" },
     {
@@ -92,6 +115,6 @@
       ]
     }
   ],
-  "presets": [{ "name": "Kitchenet questions", "blocks": [{ "type": "question" }, { "type": "question" }] }]
+  "presets": [{ "name": "QuadHome questions", "blocks": [{ "type": "question" }, { "type": "question" }] }]
 }
 {% endschema %}

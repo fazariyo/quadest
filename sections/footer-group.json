@@ -13,7 +13,9 @@
   "sections": {
     "footer_main": {
       "type": "kitchenet-footer",
-      "settings": {}
+      "settings": {
+        "heading": "New at QuadHome, by email"
+      }
     },
     "footer_utilities_jLGE8U": {
       "type": "footer-utilities",

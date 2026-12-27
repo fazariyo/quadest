@@ -14,26 +14,36 @@
   <li><a href="{{ routes.search_url }}">Search</a></li>
 {%- endcapture -%}
 {%- capture care_links -%}
-  {%- assign footer_handles = 'contact,faq,shipping,returns,track-order' | split: ',' -%}
-  {%- for handle in footer_handles -%}
-    {%- assign item = pages[handle] -%}
-    {%- if item.url != blank -%}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{%- endif -%}
+  {%- assign care_pages = 'contact:Contact us,faq:FAQs,shipping:Shipping,returns:Returns and refunds,track-order:Track your order' | split: ',' -%}
+  {%- for entry in care_pages -%}
+    {%- assign parts = entry | split: ':' -%}
+    {%- capture page_url -%}{%- render 'quadhome-page-url', name: parts[0] -%}{%- endcapture -%}
+    {%- if page_url != blank -%}<li><a href="{{ page_url }}">{{ parts[1] }}</a></li>{%- endif -%}
   {%- endfor -%}
   <li><a href="{{ routes.account_url }}">Your account</a></li>
 {%- endcapture -%}
 {%- capture about_links -%}
-  {%- if pages['about'].url != blank -%}
-    <li><a href="{{ pages['about'].url }}">{{ pages['about'].title | escape }}</a></li>
-    <li><a href="{{ pages['about'].url }}#why-shop-with-us">Why shop with us</a></li>
+  {%- capture page_url -%}{%- render 'quadhome-page-url', name: 'about' -%}{%- endcapture -%}
+  {%- if page_url != blank -%}
+    <li><a href="{{ page_url }}">Our story</a></li>
+    <li><a href="{{ page_url }}#why-shop-with-us">Why shop with us</a></li>
   {%- endif -%}
 {%- endcapture -%}
 {%- capture legal_links -%}
   {%- for policy in shop.policies -%}
     <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
   {%- endfor -%}
-  {%- if pages['cookie-policy'].url != blank -%}
-    <li><a href="{{ pages['cookie-policy'].url }}">{{ pages['cookie-policy'].title | escape }}</a></li>
+  {%- comment -%} Privacy and terms pages are used only while the matching store policy is empty {%- endcomment -%}
+  {%- if shop.privacy_policy == blank -%}
+    {%- capture page_url -%}{%- render 'quadhome-page-url', name: 'privacy' -%}{%- endcapture -%}
+    {%- if page_url != blank -%}<li><a href="{{ page_url }}">Privacy policy</a></li>{%- endif -%}
   {%- endif -%}
+  {%- if shop.terms_of_service == blank -%}
+    {%- capture page_url -%}{%- render 'quadhome-page-url', name: 'terms' -%}{%- endcapture -%}
+    {%- if page_url != blank -%}<li><a href="{{ page_url }}">Terms of service</a></li>{%- endif -%}
+  {%- endif -%}
+  {%- capture page_url -%}{%- render 'quadhome-page-url', name: 'cookie-policy' -%}{%- endcapture -%}
+  {%- if page_url != blank -%}<li><a href="{{ page_url }}">Cookie policy</a></li>{%- endif -%}
 {%- endcapture -%}
 
 <div class="kn kn-footer">
@@ -313,7 +323,7 @@
 
 {% schema %}
 {
-  "name": "Kitchenet footer",
+  "name": "QuadHome footer",
   "tag": "section",
   "enabled_on": { "groups": ["footer"] },
   "settings": [
@@ -337,6 +347,6 @@
     { "type": "text", "id": "title_legal", "label": "Fourth column", "default": "Legal" },
     { "type": "link_list", "id": "menu_legal", "label": "Menu" }
   ],
-  "presets": [{ "name": "Kitchenet footer" }]
+  "presets": [{ "name": "QuadHome footer" }]
 }
 {% endschema %}

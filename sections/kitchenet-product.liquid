@@ -346,7 +346,8 @@
 
     <div class="kn-shipping">{% render 'kitchenet-delivery' %}</div>
 
-    {%- assign returns_url = shop.refund_policy.url | default: pages['returns'].url -%}
+    {%- capture returns_page -%}{%- render 'quadhome-page-url', name: 'returns' -%}{%- endcapture -%}
+    {%- assign returns_url = shop.refund_policy.url | default: returns_page -%}
     {%- if section.settings.returns != blank or returns_url != blank -%}
       <p class="kn-returns">
         {{ section.settings.returns | escape }}
@@ -1141,7 +1142,7 @@
 
 {% schema %}
 {
-  "name": "Kitchenet product",
+  "name": "QuadHome product",
   "tag": "section",
   "enabled_on": { "templates": ["product"] },
   "settings": [
@@ -1202,6 +1203,6 @@
       ]
     }
   ],
-  "presets": [{ "name": "Kitchenet product" }]
+  "presets": [{ "name": "QuadHome product" }]
 }
 {% endschema %}

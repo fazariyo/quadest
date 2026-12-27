@@ -9,27 +9,29 @@ What the theme needs from the Shopify admin. Anything missing stays hidden from 
 3. **Markets.** In Settings > Markets, add the UK and the EU, turn on local currencies, and set prices per market where you need them. Local currency checkout depends on Shopify Payments being available to your business. The country selector and all prices follow these settings. Shopify adds hreflang tags for markets with their own URLs.
 4. **Taxes.** Set up US sales tax and UK/EU VAT in Settings > Taxes and duties, with "include or exclude tax based on your customer's country" if you want VAT-inclusive prices. The theme never calculates tax.
 5. **Policies.** Fill in refund, shipping, privacy and terms in Settings > Policies. They appear in the footer, on the product page and at checkout. The scissors page promises "a free return within 14 days": make sure your refund policy says the same.
-6. **Store name, logo and favicon.** The store is still called "My Store".
+6. **Store name, logo and favicon.** The theme shows "QuadHome" (Theme settings > Logo). Shopify emails and checkout still use the store name, "My Store": change it in Settings > General.
 
 ## Pages
 
-Create these in Online Store > Pages. The handle must match for links to appear.
+Pages fill themselves from the address (handle), on the default template. Any handle containing these words works: `about` or `story`, `contact`, `faq`, `shipping` or `delivery`, `return` or `refund`, `track`, `cookie`, `privacy`, `terms`. The header and footer links look for the usual names, such as `about-us` or `shipping-policy`.
 
-| Title | Handle | Theme template |
-| --- | --- | --- |
-| Our story | `about` | about |
-| Contact us | `contact` | contact |
-| FAQs | `faq` | faq |
-| Shipping | `shipping` | shipping |
-| Returns and refunds | `returns` | returns |
-| Track your order | `track-order` | track-order |
-| Cookie policy | `cookie-policy` | Default page |
+To change the text, open the theme editor, go to that page and edit its sections. Or write your own text (300 characters or more) on the page in the admin: it then replaces the ready-made content.
 
-Leave the page body empty unless you want an introduction. Unanswered topics are marked in the theme editor.
+The texts are generic. Check the times and promises in them: 14-day free returns, refunds within 10 business days, 1–3 business days to prepare an order, 5–13 business days for delivery, replies within 1–2 business days.
+
+Matching texts for Settings > Policies are in `docs/policies`. Paste them there so they also appear at checkout.
 
 ## Collections and menu
 
-These rows and links appear as soon as the collection has products: `best-sellers`, `new-arrivals`, `kitchen-essentials`, `home-living`, `everyday-gadgets`. Add them to the main menu in Content > Menus. Tag a product `best-seller` for the badge. Install Shopify Search & Discovery for filters and complementary products.
+Rows and links appear once a collection has products: `best-sellers`, `new-arrivals`, `kitchen-essentials`, `home-living`, `bedroom`, `storage`, `everyday-gadgets`. The four photos in the home page banner link to the matching collections too.
+
+The home page shop lists every active product by itself. Its category buttons come from each product's **Type**, so use short, shared types such as Kitchen, Bedroom or Storage. Tag a product `best-seller` for the badge. Install Shopify Search & Discovery for more filters on collection pages.
+
+The 2-pair and 3-pair scissors are **Unlisted**: they are sold through the pack choice on the scissors page and stay out of the shop and search. Do not set them to Draft or delete them, or the pack choice stops working.
+
+## Photos
+
+The seven `quadhome-*` photos in Content > Files are from StockSnap under the CC0 licence (free for commercial use, no credit needed).
 
 ## Product information
 
@@ -52,11 +54,11 @@ Product photos already in the store show size 19.5 × 7.5 cm, weight about 142 g
 Theme settings > Promotions and delivery:
 
 - **Free shipping progress bar:** `US:50, GBP:40, EUR:45`. Use only amounts that match a free rate. These are examples.
-- **Delivery estimates:** `US: Arrives in 5–13 business days`, one market per line.
+- **Delivery estimates:** one market per line. Set to `US: Usually arrives in 5–13 business days`.
 - **New badge:** number of days after publishing.
 
 Announcement messages are in the header section. Compare-at prices must be prices the product was really sold at. EU rules on price reductions refer to the lowest price in the previous 30 days.
 
 ## Marketing
 
-Connect these through their Shopify apps, not theme code, so consent is handled by Shopify: Google & YouTube (GA4, Merchant Center), Facebook & Instagram (Pixel and Conversions API), and Shopify Email or Klaviyo. The footer form tags subscribers `newsletter`. Turn on the cookie banner for the UK and EU in Settings > Customer privacy. For reviews, install a review app and add its block to the "Kitchenet reviews" section.
+Connect these through their Shopify apps, not theme code, so consent is handled by Shopify: Google & YouTube (GA4, Merchant Center), Facebook & Instagram (Pixel and Conversions API), and Shopify Email or Klaviyo. The footer form tags subscribers `newsletter`. Turn on the cookie banner for the UK and EU in Settings > Customer privacy. For reviews, install a review app and add its block to the "QuadHome reviews" section.

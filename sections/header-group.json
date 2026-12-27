@@ -17,7 +17,7 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Discover something smarter for everyday life",
+            "text": "Useful things for an easier home",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
             "letter_spacing": "normal",
@@ -28,7 +28,7 @@
         "announcement_new": {
           "type": "_announcement",
           "settings": {
-            "text": "New discoveries added regularly",
+            "text": "New pieces added regularly",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
             "letter_spacing": "normal",

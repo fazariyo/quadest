@@ -1,0 +1,38 @@
+{%- doc -%}
+  Outputs the URL of an information page, or nothing when it does not exist.
+  Accepts the common handles for each page, so links work whichever name the page was created with.
+
+  @param {string} name - about, contact, faq, shipping, returns, track-order, cookie-policy, privacy, terms
+{%- enddoc -%}
+{%- liquid
+  case name
+    when 'about'
+      assign handles = 'about,about-us,our-story'
+    when 'contact'
+      assign handles = 'contact,contact-us'
+    when 'faq'
+      assign handles = 'faq,faqs,frequently-asked-questions'
+    when 'shipping'
+      assign handles = 'shipping,shipping-policy,shipping-delivery,shipping-information,delivery'
+    when 'returns'
+      assign handles = 'returns,returns-and-refunds,returns-refunds,return-policy,refund-policy,return-and-refund-policy'
+    when 'track-order'
+      assign handles = 'track-order,track-your-order,order-tracking,track-my-order'
+    when 'cookie-policy'
+      assign handles = 'cookie-policy,cookies'
+    when 'privacy'
+      assign handles = 'privacy-policy,privacy'
+    when 'terms'
+      assign handles = 'terms-of-service,terms-and-conditions,terms,terms-conditions'
+    else
+      assign handles = name
+  endcase
+  assign handles = handles | split: ','
+  for handle in handles
+    assign found = pages[handle]
+    if found.url != blank
+      echo found.url
+      break
+    endif
+  endfor
+-%}

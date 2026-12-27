@@ -1,0 +1,126 @@
+{% render 'kitchenet-base' %}
+
+{%- capture kind -%}{%- render 'quadhome-page-kind', any: true -%}{%- endcapture -%}
+{%- if kind == 'contact' -%}
+  <div class="kn kn-wrap qh-contact">
+    {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+    {% form 'contact', id: 'PageContact' %}
+      {%- if form.posted_successfully? -%}
+        <p class="qh-contact__done" role="status">Thank you. We have your message and will reply by email.</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <p class="qh-contact__error" id="ContactError" role="alert">Please check your email address and message, then try again.</p>
+      {%- endif -%}
+      <div class="qh-contact__fields">
+        <label><span>Name</span><input type="text" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}"></label>
+        <label>
+          <span>Email</span>
+          <input
+            type="email"
+            name="contact[email]"
+            autocomplete="email"
+            value="{{ form.email | escape }}"
+            required
+            {% if form.errors %}
+              aria-invalid="true" aria-describedby="ContactError"
+            {% endif %}
+          >
+        </label>
+        <label class="qh-contact__wide">
+          <span>Order number (optional)</span><input type="text" name="contact[order number]" autocomplete="off">
+        </label>
+        <label class="qh-contact__wide">
+          <span>Message</span><textarea name="contact[body]" rows="7" required>{{ form.body | escape }}</textarea>
+        </label>
+      </div>
+      <button class="kn-button" type="submit">Send message</button>
+    {% endform %}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .qh-contact {
+    display: grid;
+    gap: 24px;
+    padding-block-end: clamp(48px, 7vw, 88px);
+  }
+
+  .qh-contact > * {
+    width: 100%;
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+
+  .qh-contact form {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+  }
+
+  .qh-contact__fields {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .qh-contact label {
+    display: grid;
+    gap: 6px;
+    font-size: 0.9375rem;
+  }
+
+  .qh-contact :is(input, textarea) {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid rgb(15 15 15 / 0.45);
+    border-radius: 12px;
+    background: var(--kn-paper);
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  .qh-contact textarea {
+    resize: vertical;
+  }
+
+  .qh-contact textarea:focus-visible {
+    outline: 2px solid var(--kn-accent);
+    outline-offset: 2px;
+  }
+
+  .qh-contact__done,
+  .qh-contact__error {
+    width: 100%;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--kn-tint);
+  }
+
+  .qh-contact__error {
+    background: #fdecea;
+  }
+
+  @media screen and (min-width: 750px) {
+    .qh-contact__fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .qh-contact__wide {
+      grid-column: 1 / -1;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "QuadHome contact form",
+  "tag": "section",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "paragraph", "content": "Appears only on the contact page." },
+    { "type": "richtext", "id": "text", "label": "Introduction" }
+  ]
+}
+{% endschema %}

@@ -9,53 +9,711 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "breadcrumbs": {
+      "type": "kitchenet-breadcrumbs",
+      "settings": {}
+    },
+    "title": {
+      "type": "quadhome-page-title",
+      "settings": {}
+    },
+    "about_story": {
+      "type": "kitchenet-split",
+      "settings": {
+        "image_alt": "Two people relaxing on a living room rug, seen from above",
+        "image_position": "right",
+        "heading": "Home should be the easy part",
+        "text": "QuadHome started with a simple idea: the things you use every day should make life at home easier. We bring together practical pieces for the kitchen, living room, bedroom and everywhere in between.",
+        "image": "shopify://shop_images/quadhome-story.jpg",
+        "show_on": "about"
+      }
+    },
+    "about_how": {
+      "type": "kitchenet-split",
+      "settings": {
+        "image_alt": "White dining table with two chairs and an orchid",
+        "image_position": "left",
+        "heading": "Chosen for real homes",
+        "text": "Before we add a product, we ask what job it does, how often you would use it and how easy it is to look after. If the answers are not good, we leave it out.",
+        "button_label": "Shop all products",
+        "button_link": "shopify://collections/all",
+        "image": "shopify://shop_images/quadhome-table.jpg",
+        "show_on": "about"
+      }
+    },
+    "about_values": {
+      "type": "kitchenet-features",
       "blocks": {
-        "heading": {
-          "type": "text",
-          "name": "t:names.title",
+        "f1": {
+          "type": "feature",
           "settings": {
-            "text": "<h1>{{ closest.page.title }}</h1>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "icon": "box",
+            "heading": "Made for daily use",
+            "text": "Practical pieces that earn their place at home."
+          }
         },
-        "page-content": {
-          "type": "page-content",
-          "settings": {},
-          "blocks": {}
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "icon": "heart",
+            "heading": "Easy to choose",
+            "text": "Clear photos, sizes and care for every product."
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "icon": "lock",
+            "heading": "Secure checkout",
+            "text": "Payments run on Shopify’s encrypted checkout."
+          }
+        },
+        "f4": {
+          "type": "feature",
+          "settings": {
+            "icon": "stopwatch",
+            "heading": "14-day returns",
+            "text": "Changed your mind? Ask for a return within 14 days."
+          }
         }
       },
       "block_order": [
-        "heading",
-        "page-content"
+        "f1",
+        "f2",
+        "f3",
+        "f4"
       ],
       "settings": {
-        "content_direction": "column",
-        "gap": 32,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 40,
-        "padding-block-end": 80
+        "heading": "Why shop with us",
+        "show_on": "about"
+      }
+    },
+    "faq_orders": {
+      "type": "kitchenet-faq",
+      "blocks": {
+        "track": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>When your order ships, we email you a tracking link. You can also see your orders by signing in to your account.</p>"
+          }
+        },
+        "change": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>Contact us as soon as you can with your order number. We can change or cancel an order until it has been prepared for shipping. After that, you can return it once it arrives.</p>"
+          }
+        },
+        "account": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need an account to order?",
+            "answer": "<p>No. You can check out as a guest. An account keeps your orders and addresses in one place.</p>"
+          }
+        },
+        "missing": {
+          "type": "question",
+          "settings": {
+            "question": "My order has not arrived. What should I do?",
+            "answer": "<p>Check your tracking link first. If it has not moved for several days, or delivery has taken more than 13 business days, contact us and we will look into it with the carrier.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "track",
+        "change",
+        "account",
+        "missing"
+      ],
+      "settings": {
+        "heading": "Orders",
+        "contact_label": "Ask us a question",
+        "show_on": "faq"
+      }
+    },
+    "faq_delivery": {
+      "type": "kitchenet-faq",
+      "blocks": {
+        "deliver": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you deliver?",
+            "answer": "<p>We currently deliver within the United States. Any other country we add will appear at checkout, together with its delivery options and costs.</p>"
+          }
+        },
+        "time": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>We prepare orders within 1–3 business days. Delivery then usually takes 5–13 business days.</p>"
+          }
+        },
+        "cost": {
+          "type": "question",
+          "settings": {
+            "question": "How much is delivery?",
+            "answer": "<p>The delivery cost for your address is shown at checkout, before you pay.</p>"
+          }
+        },
+        "duties": {
+          "type": "question",
+          "settings": {
+            "question": "Will I pay customs duties or import taxes?",
+            "answer": "<p>Not on orders within the United States. If we deliver to your country in the future, checkout will show the taxes that apply. Your local customs office may charge import fees separately.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "deliver",
+        "time",
+        "cost",
+        "duties"
+      ],
+      "settings": {
+        "heading": "Delivery",
+        "contact_label": "",
+        "show_on": "faq"
+      }
+    },
+    "faq_payment": {
+      "type": "kitchenet-faq",
+      "blocks": {
+        "pay": {
+          "type": "question",
+          "settings": {
+            "question": "How can I pay?",
+            "answer": "<p>Checkout shows the payment methods available in your country, such as major cards and digital wallets.</p>"
+          }
+        },
+        "currency": {
+          "type": "question",
+          "settings": {
+            "question": "Which currency will I pay in?",
+            "answer": "<p>Prices are shown in your local currency where available. Checkout always shows the final amount and currency before you pay.</p>"
+          }
+        },
+        "secure": {
+          "type": "question",
+          "settings": {
+            "question": "Is checkout secure?",
+            "answer": "<p>Yes. Checkout runs on Shopify, which encrypts your payment details. We never see your full card number.</p>"
+          }
+        },
+        "code": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use a discount code?",
+            "answer": "<p>Enter the code in the cart or at checkout, then select Apply. The total updates before you pay.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pay",
+        "currency",
+        "secure",
+        "code"
+      ],
+      "settings": {
+        "heading": "Payment",
+        "contact_label": "",
+        "show_on": "faq"
+      }
+    },
+    "faq_returns": {
+      "type": "kitchenet-faq",
+      "blocks": {
+        "return": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return my order?",
+            "answer": "<p>Yes. You can ask for a return within 14 days of receiving the last item in your order. Items need to be unused and in their original packaging.</p>"
+          }
+        },
+        "start": {
+          "type": "question",
+          "settings": {
+            "question": "How do I return an item?",
+            "answer": "<p>Contact us with your order number and the item you want to return. We will reply with the return address and instructions.</p>"
+          }
+        },
+        "refund": {
+          "type": "question",
+          "settings": {
+            "question": "When will I get my refund?",
+            "answer": "<p>We refund your original payment method within 10 business days of approving your return. Your bank may need a few more days to show it.</p>"
+          }
+        },
+        "damaged": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged or wrong?",
+            "answer": "<p>Contact us within 7 days of delivery with your order number and a photo. We will send a replacement or refund you, and you will not pay for the return.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "return",
+        "start",
+        "refund",
+        "damaged"
+      ],
+      "settings": {
+        "heading": "Returns",
+        "contact_label": "",
+        "show_on": "faq"
+      }
+    },
+    "shipping_info": {
+      "type": "kitchenet-policy",
+      "blocks": {
+        "p1": {
+          "type": "part",
+          "settings": {
+            "heading": "Where we deliver",
+            "text": "<p>We currently deliver within the United States. When we add more countries, they will appear at checkout.</p>"
+          }
+        },
+        "p2": {
+          "type": "part",
+          "settings": {
+            "heading": "Processing time",
+            "text": "<p>We prepare orders within 1–3 business days. Orders placed at the weekend or on a public holiday are prepared from the next business day.</p>"
+          }
+        },
+        "p3": {
+          "type": "part",
+          "settings": {
+            "heading": "Delivery time",
+            "text": "<p>Delivery usually takes 5–13 business days after your order ships. Busy periods, weather and carrier delays can add time.</p>"
+          }
+        },
+        "p4": {
+          "type": "part",
+          "settings": {
+            "heading": "Delivery cost",
+            "text": "<p>The cost for your address is shown at checkout, before you pay.</p>"
+          }
+        },
+        "p5": {
+          "type": "part",
+          "settings": {
+            "heading": "Tracking",
+            "text": "<p>We email you a tracking link when your order ships. It can take a day or two before the first update appears.</p>"
+          }
+        },
+        "p6": {
+          "type": "part",
+          "settings": {
+            "heading": "Your address",
+            "text": "<p>Please check your address before you pay. If you spot a mistake, contact us straight away. We cannot change the address once the order has shipped.</p>"
+          }
+        },
+        "p7": {
+          "type": "part",
+          "settings": {
+            "heading": "Late, lost or damaged parcels",
+            "text": "<p>If your order has not arrived after 13 business days, or arrives damaged, contact us with your order number. We will check with the carrier and send a replacement or refund you if the parcel is lost or damaged.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "settings": {
+        "policy": "none",
+        "show_delivery": false,
+        "show_contact": true,
+        "show_on": "shipping"
+      }
+    },
+    "returns_info": {
+      "type": "kitchenet-policy",
+      "blocks": {
+        "p1": {
+          "type": "part",
+          "settings": {
+            "heading": "14-day returns",
+            "text": "<p>You can ask for a free return within 14 days of receiving the last item in your order.</p>"
+          }
+        },
+        "p2": {
+          "type": "part",
+          "settings": {
+            "heading": "Condition of items",
+            "text": "<p>Items need to be unused, clean and in their original packaging, with everything that came in the box. Unless the item is faulty, we cannot accept items that have been used or are missing parts.</p>"
+          }
+        },
+        "p3": {
+          "type": "part",
+          "settings": {
+            "heading": "How to return an item",
+            "text": "<ol><li>Contact us with your order number and the item you want to return.</li><li>We reply with the return address and instructions.</li><li>Pack the item securely and send it back within 14 days of our reply.</li><li>Keep your proof of postage until you have your refund.</li></ol>"
+          }
+        },
+        "p4": {
+          "type": "part",
+          "settings": {
+            "heading": "Refunds",
+            "text": "<p>We check your return when it arrives and email you the result. Approved refunds go to your original payment method within 10 business days. Your bank may need a few more days to show the money.</p>"
+          }
+        },
+        "p5": {
+          "type": "part",
+          "settings": {
+            "heading": "Exchanges",
+            "text": "<p>For a different color or set, return the item you have and place a new order.</p>"
+          }
+        },
+        "p6": {
+          "type": "part",
+          "settings": {
+            "heading": "Damaged, faulty or wrong items",
+            "text": "<p>Contact us within 7 days of delivery with your order number and a photo. We will send a replacement or refund you, and you will not pay for the return.</p>"
+          }
+        },
+        "p7": {
+          "type": "part",
+          "settings": {
+            "heading": "Items we cannot take back",
+            "text": "<p>We cannot take back gift cards, or items that were sealed for hygiene reasons and have been opened.</p>"
+          }
+        },
+        "p8": {
+          "type": "part",
+          "settings": {
+            "heading": "Your legal rights",
+            "text": "<p>This policy adds to the rights you have under the consumer laws where you live. It does not limit them.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "settings": {
+        "policy": "none",
+        "show_contact": true,
+        "show_on": "returns"
+      }
+    },
+    "track_order_info": {
+      "type": "kitchenet-policy",
+      "blocks": {
+        "p1": {
+          "type": "part",
+          "settings": {
+            "heading": "Use your tracking link",
+            "text": "<p>We email you a tracking link when your order ships. Open it to see where your parcel is and when it should arrive.</p>"
+          }
+        },
+        "p2": {
+          "type": "part",
+          "settings": {
+            "heading": "Check your account",
+            "text": "<p>Sign in with the email address you used at checkout to see your orders and their status.</p>"
+          }
+        },
+        "p3": {
+          "type": "part",
+          "settings": {
+            "heading": "What the updates mean",
+            "text": "<ul><li><strong>Confirmed:</strong> we have your order and are preparing it. This takes 1–3 business days.</li><li><strong>On its way:</strong> the carrier has your parcel. Delivery usually takes 5–13 business days.</li><li><strong>Out for delivery:</strong> your parcel should arrive that day.</li><li><strong>Delivered:</strong> the carrier has dropped it off. If you cannot find it, ask your neighbors, then contact us.</li></ul>"
+          }
+        },
+        "p4": {
+          "type": "part",
+          "settings": {
+            "heading": "No email yet?",
+            "text": "<p>Check your spam folder first. If nothing is there after 3 business days, contact us with your order number.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "policy": "none",
+        "show_account": true,
+        "show_contact": true,
+        "show_on": "track-order"
+      }
+    },
+    "cookie_policy_info": {
+      "type": "kitchenet-policy",
+      "blocks": {
+        "p1": {
+          "type": "part",
+          "settings": {
+            "heading": "What cookies are",
+            "text": "<p>Cookies are small files that a website saves on your device. They let the site remember things, such as what is in your cart.</p>"
+          }
+        },
+        "p2": {
+          "type": "part",
+          "settings": {
+            "heading": "Cookies we use",
+            "text": "<ul><li><strong>Necessary:</strong> keep the cart, checkout and account sign-in working. The store cannot run without them.</li><li><strong>Preferences:</strong> remember choices such as your country and currency.</li><li><strong>Analytics:</strong> show us which pages people visit, so we can improve the store.</li><li><strong>Marketing:</strong> help us show relevant ads and measure how they perform.</li></ul>"
+          }
+        },
+        "p3": {
+          "type": "part",
+          "settings": {
+            "heading": "Who sets them",
+            "text": "<p>Our store runs on Shopify, which sets the cookies the store needs. Other services we use, such as payment, analytics or advertising providers, may set their own.</p>"
+          }
+        },
+        "p4": {
+          "type": "part",
+          "settings": {
+            "heading": "Your choices",
+            "text": "<p>Where the law requires it, we ask before using cookies that are not necessary. You can also block or delete cookies in your browser settings. Blocking necessary cookies may stop the cart and checkout from working.</p>"
+          }
+        },
+        "p5": {
+          "type": "part",
+          "settings": {
+            "heading": "Questions",
+            "text": "<p>Contact us if you have a question about cookies or your personal data.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "settings": {
+        "policy": "none",
+        "show_contact": true,
+        "show_on": "cookie-policy"
+      }
+    },
+    "privacy": {
+      "type": "kitchenet-policy",
+      "blocks": {
+        "p1": {
+          "type": "part",
+          "settings": {
+            "heading": "Information we collect",
+            "text": "<ul><li><strong>Details you give us:</strong> your name, email, phone number, addresses and messages.</li><li><strong>Order details:</strong> what you bought, returned or left in your cart.</li><li><strong>Payment details:</strong> handled by our payment providers. We do not store your full card number.</li><li><strong>Device and browsing details:</strong> such as your IP address, browser and the pages you visit.</li></ul>"
+          }
+        },
+        "p2": {
+          "type": "part",
+          "settings": {
+            "heading": "How we use it",
+            "text": "<ul><li>To take payment, deliver orders and handle returns.</li><li>To answer your questions.</li><li>To keep the store secure and prevent fraud.</li><li>To understand how the store is used and improve it.</li><li>To send you marketing, if you have agreed to it or the law allows it. You can unsubscribe at any time.</li><li>To meet our legal duties, such as keeping tax records.</li></ul>"
+          }
+        },
+        "p3": {
+          "type": "part",
+          "settings": {
+            "heading": "Who we share it with",
+            "text": "<p>We share only what is needed with Shopify, which runs our store, and with the companies that handle payments, delivery, email, analytics and advertising for us. We may also share information when the law requires it.</p>"
+          }
+        },
+        "p4": {
+          "type": "part",
+          "settings": {
+            "heading": "Cookies",
+            "text": "<p>We use cookies to run the store and, where you allow it, for analytics and marketing. Our cookie policy explains your choices.</p>"
+          }
+        },
+        "p5": {
+          "type": "part",
+          "settings": {
+            "heading": "Where your information is processed",
+            "text": "<p>Our providers may process your information outside your country. Where the law requires it, we rely on approved safeguards for those transfers.</p>"
+          }
+        },
+        "p6": {
+          "type": "part",
+          "settings": {
+            "heading": "How long we keep it",
+            "text": "<p>We keep order records for as long as tax and accounting rules require. We keep other information only for as long as we need it for the purposes above.</p>"
+          }
+        },
+        "p7": {
+          "type": "part",
+          "settings": {
+            "heading": "Your rights",
+            "text": "<p>Depending on where you live, you may have the right to see, correct, delete or receive a copy of your information, to object to how we use it, to withdraw consent and to opt out of targeted advertising. Contact us to use these rights. You can also complain to your local data protection authority.</p>"
+          }
+        },
+        "p8": {
+          "type": "part",
+          "settings": {
+            "heading": "Children",
+            "text": "<p>This store is not meant for children, and we do not knowingly collect their information.</p>"
+          }
+        },
+        "p9": {
+          "type": "part",
+          "settings": {
+            "heading": "Changes and contact",
+            "text": "<p>We may update this policy and will publish the new version here. If you have a question or request, use the contact page in this store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "settings": {
+        "show_on": "privacy",
+        "policy": "none",
+        "show_contact": true,
+        "intro": "<p>This policy explains what personal information QuadHome collects and how we use it.</p>"
+      }
+    },
+    "terms": {
+      "type": "kitchenet-policy",
+      "blocks": {
+        "p1": {
+          "type": "part",
+          "settings": {
+            "heading": "About these terms",
+            "text": "<p>These terms apply when you use this store or place an order with QuadHome. By ordering, you agree to them.</p>"
+          }
+        },
+        "p2": {
+          "type": "part",
+          "settings": {
+            "heading": "Orders",
+            "text": "<p>Your order is an offer to buy. We accept it when we send your order confirmation or ship the goods. We may decline or cancel an order, for example if an item is out of stock, if a price was clearly wrong or if we suspect fraud. If we cancel, we refund what you paid.</p>"
+          }
+        },
+        "p3": {
+          "type": "part",
+          "settings": {
+            "heading": "Prices and payment",
+            "text": "<p>Prices and currency are shown on each product and at checkout. Taxes and delivery costs are shown before you pay. We may change prices, but not for orders we have already accepted.</p>"
+          }
+        },
+        "p4": {
+          "type": "part",
+          "settings": {
+            "heading": "Products",
+            "text": "<p>We describe and photograph products as accurately as we can. Colors can look slightly different on your screen. Follow the care and safety instructions that come with each product.</p>"
+          }
+        },
+        "p5": {
+          "type": "part",
+          "settings": {
+            "heading": "Delivery and returns",
+            "text": "<p>Our shipping policy and refund policy explain delivery times, costs, returns and refunds. They are part of these terms.</p>"
+          }
+        },
+        "p6": {
+          "type": "part",
+          "settings": {
+            "heading": "Your account",
+            "text": "<p>Keep your sign-in details private and your information up to date. Tell us if you think someone else is using your account.</p>"
+          }
+        },
+        "p7": {
+          "type": "part",
+          "settings": {
+            "heading": "Using this store",
+            "text": "<p>Do not misuse the store, for example by breaking the law, spreading harmful code, copying content without permission or trying to reach systems you are not allowed to use.</p>"
+          }
+        },
+        "p8": {
+          "type": "part",
+          "settings": {
+            "heading": "Our content",
+            "text": "<p>The text, design and QuadHome name in this store belong to us or are used with permission. Please ask before you reuse them for business purposes.</p>"
+          }
+        },
+        "p9": {
+          "type": "part",
+          "settings": {
+            "heading": "Our responsibility",
+            "text": "<p>We are responsible for losses that are a foreseeable result of us breaking these terms. We are not responsible for losses that were not foreseeable, or for events outside our control. Nothing in these terms limits responsibility that the law does not allow us to limit, or your rights as a consumer.</p>"
+          }
+        },
+        "p10": {
+          "type": "part",
+          "settings": {
+            "heading": "Changes",
+            "text": "<p>We may update these terms. The version published when you place your order applies to that order.</p>"
+          }
+        },
+        "p11": {
+          "type": "part",
+          "settings": {
+            "heading": "Contact",
+            "text": "<p>If you have a question about these terms, use the contact page in this store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11"
+      ],
+      "settings": {
+        "show_on": "terms",
+        "policy": "none",
+        "show_contact": true
+      }
+    },
+    "contact": {
+      "type": "quadhome-contact",
+      "settings": {
+        "text": "<p>Questions about a product, an order or a return? Send us a message and we will reply within 1–2 business days.</p>"
       }
     }
   },
   "order": [
-    "main"
+    "breadcrumbs",
+    "title",
+    "about_story",
+    "about_how",
+    "about_values",
+    "faq_orders",
+    "faq_delivery",
+    "faq_payment",
+    "faq_returns",
+    "shipping_info",
+    "returns_info",
+    "track_order_info",
+    "cookie_policy_info",
+    "privacy",
+    "terms",
+    "contact"
   ]
 }

@@ -1,5 +1,7 @@
 {% render 'kitchenet-base' %}
 
+{%- capture page_kind -%}{%- render 'quadhome-page-kind' -%}{%- endcapture -%}
+{%- if section.settings.show_on == 'all' or section.settings.show_on == page_kind -%}
 <div class="kn kn-split kn-split--{{ section.settings.image_position }}">
   <div class="kn-split__media kn-reveal">
     {% render 'kitchenet-image',
@@ -16,6 +18,7 @@
     {%- endif -%}
   </div>
 </div>
+{%- endif -%}
 
 {% stylesheet %}
   .kn-split {
@@ -78,9 +81,27 @@
 
 {% schema %}
 {
-  "name": "Kitchenet image and text",
+  "name": "QuadHome image and text",
   "tag": "section",
   "settings": [
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": "Show on",
+      "info": "On the default page template: which page this belongs to. Hidden once that page has its own text in the Shopify admin.",
+      "options": [
+        { "value": "all", "label": "Every page" },
+        { "value": "about", "label": "About" },
+        { "value": "faq", "label": "FAQ" },
+        { "value": "shipping", "label": "Shipping" },
+        { "value": "returns", "label": "Returns" },
+        { "value": "track-order", "label": "Track order" },
+        { "value": "cookie-policy", "label": "Cookie policy" },
+        { "value": "privacy", "label": "Privacy" },
+        { "value": "terms", "label": "Terms" }
+      ],
+      "default": "all"
+    },
     { "type": "image_picker", "id": "image", "label": "Image" },
     {
       "type": "select",
@@ -109,6 +130,6 @@
     { "type": "text", "id": "button_label", "label": "Button text" },
     { "type": "url", "id": "button_link", "label": "Button link" }
   ],
-  "presets": [{ "name": "Kitchenet image and text" }]
+  "presets": [{ "name": "QuadHome image and text" }]
 }
 {% endschema %}

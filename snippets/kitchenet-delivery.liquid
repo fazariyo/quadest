@@ -6,6 +6,7 @@
   promises a price or a date that the store's shipping settings do not support.
 {% enddoc %}
 
+{%- capture shipping_page -%}{%- render 'quadhome-page-url', name: 'shipping' -%}{%- endcapture -%}
 {%- liquid
   assign country = localization.country.iso_code
   assign estimate = ''
@@ -22,7 +23,7 @@
 
   assign shipping_url = shop.shipping_policy.url
   if shipping_url == blank
-    assign shipping_url = pages['shipping'].url
+    assign shipping_url = shipping_page
   endif
 -%}
 <div class="kn-delivery">
@@ -38,7 +39,7 @@
       {%- else -%}
         Shipping options and costs for your address are shown at checkout, before you pay.
       {%- endif %}
-      {% if shipping_url != blank and page.handle != 'shipping' %}
+      {% if shipping_url != blank and page.url != shipping_url %}
         <a href="{{ shipping_url }}">Shipping details</a>
       {% endif %}
     </p>

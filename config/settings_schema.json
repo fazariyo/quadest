@@ -11,6 +11,19 @@
     "name": "t:names.logo_and_favicon",
     "settings": [
       {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "info": "Shown in the header, page titles and footer. Empty uses the store name.",
+        "default": "QuadHome"
+      },
+      {
+        "type": "textarea",
+        "id": "brand_description",
+        "label": "Home page description for search engines",
+        "info": "Used when no description is set in Online Store > Preferences."
+      },
+      {
         "type": "paragraph",
         "content": "t:content.manage_store_name"
       },

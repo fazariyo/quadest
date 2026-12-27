@@ -1,0 +1,33 @@
+{%- doc -%}
+  Outputs what kind of information page this is, from its handle, or nothing for other pages:
+  cookie-policy, privacy, terms, returns, track-order, shipping, faq, contact or about.
+
+  Outputs nothing once the page has its own text in the Shopify admin, so that text replaces the ready-made content.
+
+  @param {boolean} [any] - Also answer for pages that have their own text.
+{%- enddoc -%}
+{%- liquid
+  assign own_text = page.content | strip_html | strip
+  if any or own_text.size < 300
+    assign handle = page.handle
+    if handle contains 'cookie'
+      echo 'cookie-policy'
+    elsif handle contains 'privacy'
+      echo 'privacy'
+    elsif handle contains 'terms'
+      echo 'terms'
+    elsif handle contains 'return' or handle contains 'refund'
+      echo 'returns'
+    elsif handle contains 'track'
+      echo 'track-order'
+    elsif handle contains 'shipping' or handle contains 'delivery'
+      echo 'shipping'
+    elsif handle contains 'faq' or handle contains 'question'
+      echo 'faq'
+    elsif handle contains 'contact'
+      echo 'contact'
+    elsif handle contains 'about' or handle contains 'story'
+      echo 'about'
+    endif
+  endif
+-%}

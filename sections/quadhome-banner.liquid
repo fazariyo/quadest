@@ -1,0 +1,235 @@
+{% render 'kitchenet-base' %}
+
+{%- capture about_url -%}{%- render 'quadhome-page-url', name: 'about' -%}{%- endcapture -%}
+{%- liquid
+  assign secondary_link = section.settings.secondary_link | default: about_url
+  assign primary_link = section.settings.primary_link | default: routes.all_products_collection_url
+-%}
+<div class="kn qh-banner">
+  <div class="qh-banner__text">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p>{{ section.settings.text | escape }}</p>
+    <div class="qh-banner__actions">
+      {%- if section.settings.primary_label != blank -%}
+        <a class="kn-button qh-banner__primary" href="{{ primary_link }}">{{ section.settings.primary_label | escape }}</a>
+      {%- endif -%}
+      {%- if section.settings.secondary_label != blank and secondary_link != blank -%}
+        <a class="kn-button kn-button--quiet qh-banner__secondary" href="{{ secondary_link }}">
+          {{- section.settings.secondary_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+  <ul class="qh-banner__quad" role="list">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign room = block.settings.collection
+        if room == blank and block.settings.handle != blank
+          assign room = collections[block.settings.handle]
+        endif
+        assign loading = 'eager'
+        assign priority = 'auto'
+        if forloop.first
+          assign priority = 'high'
+        endif
+      -%}
+      <li class="qh-room" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{-
+            block.settings.image
+            | image_url: width: 960
+            | image_tag:
+              widths: '240, 360, 480, 720, 960',
+              sizes: '(min-width: 750px) 32vw, 50vw',
+              loading: loading,
+              fetchpriority: priority,
+              alt: block.settings.image.alt
+          -}}
+        {%- endif -%}
+        {%- if block.settings.title != blank -%}
+          {%- if room.products_count > 0 -%}
+            <a class="qh-room__label" href="{{ room.url }}">{{ block.settings.title | escape }}</a>
+          {%- else -%}
+            <span class="qh-room__label">{{ block.settings.title | escape }}</span>
+          {%- endif -%}
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .qh-banner {
+    display: grid;
+    background: var(--kn-deep);
+    color: var(--kn-paper);
+  }
+
+  .qh-banner__text {
+    display: grid;
+    align-content: center;
+    gap: 20px;
+    padding: 48px var(--page-margin);
+  }
+
+  .qh-banner h1 {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(2.75rem, 6vw, 5.25rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .qh-banner__text p {
+    margin: 0;
+    max-width: 30em;
+    color: rgb(249 249 249 / 0.86);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .qh-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-start: 8px;
+  }
+
+  .qh-banner .qh-banner__primary {
+    background: var(--kn-paper);
+    color: var(--kn-deep);
+  }
+
+  .qh-banner .qh-banner__primary:hover {
+    background: var(--kn-tint-line);
+  }
+
+  .qh-banner .qh-banner__secondary {
+    color: var(--kn-paper);
+  }
+
+  .qh-banner .qh-banner__secondary:hover {
+    background: rgb(249 249 249 / 0.12);
+  }
+
+  .kn.qh-banner a:focus-visible {
+    outline-color: var(--kn-paper);
+  }
+
+  .qh-banner__quad {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .qh-room {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: rgb(249 249 249 / 0.1);
+  }
+
+  .qh-room img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .qh-room__label {
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-start: 12px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    background: var(--kn-deep);
+    color: var(--kn-paper);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  /* The whole photo is the link target */
+  a.qh-room__label::after {
+    content: '';
+    position: absolute;
+    inset: -100vh -100vw;
+  }
+
+  a.qh-room__label:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .qh-room:has(a:hover) img {
+      transform: scale(1.03);
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .qh-banner {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+      min-height: min(680px, 80vh);
+    }
+
+    .qh-banner__text {
+      padding: 56px clamp(28px, 4vw, 72px) 56px
+        max(var(--page-margin), calc((100vw - var(--page-width)) / 2 + var(--page-margin)));
+    }
+
+    .qh-room {
+      aspect-ratio: auto;
+      min-height: 220px;
+    }
+
+    .qh-room img {
+      position: absolute;
+      inset: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "QuadHome banner",
+  "tag": "section",
+  "max_blocks": 4,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Home, made easy." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "primary_label", "label": "First button", "default": "Shop all products" },
+    { "type": "url", "id": "primary_link", "label": "First button link", "info": "Empty links to all products." },
+    { "type": "text", "id": "secondary_label", "label": "Second button", "default": "Our story" },
+    { "type": "url", "id": "secondary_link", "label": "Second button link", "info": "Empty links to the About page." }
+  ],
+  "blocks": [
+    {
+      "type": "room",
+      "name": "Room",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "title", "label": "Label" },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "The photo becomes a link once the collection has products."
+        },
+        { "type": "text", "id": "handle", "label": "Collection handle when none is chosen" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "QuadHome banner", "blocks": [{ "type": "room" }, { "type": "room" }, { "type": "room" }, { "type": "room" }] }
+  ]
+}
+{% endschema %}

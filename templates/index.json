@@ -9,10 +9,6 @@
  */
 {
   "sections": {
-    "hero": {
-      "type": "kitchenet-hero",
-      "settings": {}
-    },
     "best_sellers": {
       "type": "kitchenet-collection-row",
       "blocks": {
@@ -109,192 +105,6 @@
         "limit": 4
       }
     },
-    "product_list_fa6P9H": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h2>Shop all</h2>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "link",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 8,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "square",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 12,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "paragraph",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
-        }
-      },
-      "name": "t:names.product_list",
-      "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 3,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 16,
-        "rows_gap": 32,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 64,
-        "padding-block-end": 64
-      }
-    },
     "categories": {
       "type": "kitchenet-collection-tiles",
       "blocks": {
@@ -318,27 +128,31 @@
             "handle": "everyday-gadgets",
             "title": "Everyday Gadgets"
           }
+        },
+        "bedroom": {
+          "type": "category",
+          "settings": {
+            "handle": "bedroom",
+            "title": "Bedroom"
+          }
+        },
+        "storage": {
+          "type": "category",
+          "settings": {
+            "handle": "storage",
+            "title": "Storage"
+          }
         }
       },
       "block_order": [
         "kitchen",
         "home",
-        "gadgets"
+        "gadgets",
+        "bedroom",
+        "storage"
       ],
       "settings": {
         "heading": "Shop by category"
-      }
-    },
-    "featured": {
-      "type": "kitchenet-split",
-      "settings": {
-        "fallback_photo": "f0e8ee1f-c649-48ab-94ed-33b915149e7d.jpg",
-        "image_alt": "Five parallel stainless steel blades snipping spring onions into small rings",
-        "image_position": "left",
-        "heading": "Five blades, one squeeze",
-        "text": "Our prep scissors cut a row of even strips at a time. Snip chives, parsley or spring onions straight into the bowl, with no chopping board to wash.",
-        "button_label": "See the prep scissors",
-        "button_link": "shopify://products/kitchenet-5-blade-herb-scissors"
       }
     },
     "new_arrivals": {
@@ -443,33 +257,33 @@
         "f1": {
           "type": "feature",
           "settings": {
-            "icon": "heart",
-            "heading": "Thoughtfully selected",
-            "text": "Products chosen for their usefulness."
+            "icon": "box",
+            "heading": "Made for daily use",
+            "text": "Practical pieces that earn their place at home."
           }
         },
         "f2": {
           "type": "feature",
           "settings": {
-            "icon": "lightning_bolt",
-            "heading": "Everyday innovation",
-            "text": "Clever solutions for everyday problems."
+            "icon": "heart",
+            "heading": "Easy to choose",
+            "text": "Clear photos, sizes and care for every product."
           }
         },
         "f3": {
           "type": "feature",
           "settings": {
             "icon": "lock",
-            "heading": "Convenient shopping",
-            "text": "A simple and secure shopping experience."
+            "heading": "Secure checkout",
+            "text": "Payments run on Shopify’s encrypted checkout."
           }
         },
         "f4": {
           "type": "feature",
           "settings": {
-            "icon": "chat_bubble",
-            "heading": "Customer first",
-            "text": "Clear support, shipping and returns information."
+            "icon": "stopwatch",
+            "heading": "14-day returns",
+            "text": "Changed your mind? Ask for a return within 14 days."
           }
         }
       },
@@ -486,55 +300,212 @@
     "questions": {
       "type": "kitchenet-faq",
       "blocks": {
-        "q1": {
+        "deliver": {
           "type": "question",
           "settings": {
             "question": "Where do you deliver?",
-            "answer": "<p>Delivery options and costs for your address are shown at checkout, before you pay. If your country is not listed there, we do not deliver to it yet.</p>"
+            "answer": "<p>We currently deliver within the United States. Any other country we add will appear at checkout, together with its delivery options and costs.</p>"
           }
         },
-        "q2": {
+        "time": {
           "type": "question",
           "settings": {
-            "question": "Which currency will I pay in?",
-            "answer": "<p>Choose your country in the menu to see the prices available for it. Checkout always shows the final amount and currency before you pay.</p>"
+            "question": "How long does delivery take?",
+            "answer": "<p>We prepare orders within 1–3 business days. Delivery then usually takes 5–13 business days.</p>"
           }
         },
-        "q3": {
+        "return": {
           "type": "question",
           "settings": {
-            "question": "How do I follow my order?",
-            "answer": "<p>We email you a confirmation when you order. Once your parcel is on its way, a shipping email includes the tracking details available for it.</p>"
+            "question": "Can I return my order?",
+            "answer": "<p>Yes. You can ask for a return within 14 days of receiving the last item in your order. Items need to be unused and in their original packaging.</p>"
           }
         },
-        "q4": {
+        "track": {
           "type": "question",
           "settings": {
-            "question": "How do you choose products?",
-            "answer": "<p>We look for clever, useful things that make an everyday task easier, and we describe what each one does in plain words.</p>"
+            "question": "How do I track my order?",
+            "answer": "<p>When your order ships, we email you a tracking link. You can also see your orders by signing in to your account.</p>"
           }
         }
       },
       "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4"
+        "deliver",
+        "time",
+        "return",
+        "track"
       ],
       "settings": {
         "heading": "Good to know",
         "text": "Quick answers before you order.",
         "contact_label": "Ask us a question"
       }
+    },
+    "banner": {
+      "type": "quadhome-banner",
+      "blocks": {
+        "living": {
+          "type": "room",
+          "settings": {
+            "image": "shopify://shop_images/quadhome-living-room.jpg",
+            "title": "Living",
+            "handle": "home-living"
+          }
+        },
+        "kitchen": {
+          "type": "room",
+          "settings": {
+            "image": "shopify://shop_images/quadhome-kitchen.jpg",
+            "title": "Kitchen",
+            "handle": "kitchen-essentials"
+          }
+        },
+        "bedroom": {
+          "type": "room",
+          "settings": {
+            "image": "shopify://shop_images/quadhome-bedroom.jpg",
+            "title": "Bedroom",
+            "handle": "bedroom"
+          }
+        },
+        "storage": {
+          "type": "room",
+          "settings": {
+            "image": "shopify://shop_images/quadhome-storage.jpg",
+            "title": "Storage",
+            "handle": "storage"
+          }
+        }
+      },
+      "block_order": [
+        "living",
+        "kitchen",
+        "bedroom",
+        "storage"
+      ],
+      "settings": {
+        "heading": "Home, made easy.",
+        "text": "QuadHome brings together useful things for every room, so the everyday jobs take less time and there is more of the day left to enjoy.",
+        "primary_label": "Shop all products",
+        "secondary_label": "Our story"
+      }
+    },
+    "shop": {
+      "type": "quadhome-shop",
+      "blocks": {
+        "card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 8,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 12,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "paragraph",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
+        }
+      },
+      "settings": {
+        "heading": "Shop QuadHome",
+        "soon_heading": "More on the way",
+        "soon_text": "We're adding new pieces for every room.",
+        "soon_image": "shopify://shop_images/quadhome-shelf.jpg"
+      }
+    },
+    "story": {
+      "type": "kitchenet-split",
+      "settings": {
+        "image_alt": "Two people relaxing on a living room rug, seen from above",
+        "image_position": "left",
+        "heading": "Less to do. More time at home.",
+        "text": "Cooking, cleaning and tidying come around every day. We look for well-made things that make those jobs quicker, so your evenings are your own.",
+        "button_label": "Explore the range",
+        "button_link": "shopify://collections/all",
+        "image": "shopify://shop_images/quadhome-story.jpg"
+      }
     }
   },
   "order": [
-    "hero",
+    "banner",
+    "shop",
     "best_sellers",
-    "product_list_fa6P9H",
-    "categories",
-    "featured",
     "new_arrivals",
+    "story",
+    "categories",
     "values",
     "questions"
   ]

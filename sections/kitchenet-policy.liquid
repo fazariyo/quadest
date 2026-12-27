@@ -1,5 +1,9 @@
 {% render 'kitchenet-base' %}
 
+{%- capture page_kind -%}{%- render 'quadhome-page-kind' -%}{%- endcapture -%}
+{%- if section.settings.show_on == 'all' or section.settings.show_on == page_kind -%}
+{%- capture contact_url -%}{%- render 'quadhome-page-url', name: 'contact' -%}{%- endcapture -%}
+
 {%- liquid
   case section.settings.policy
     when 'shipping'
@@ -41,12 +45,13 @@
       {%- if section.settings.show_account -%}
         <a class="kn-button" href="{{ routes.account_url }}">View your orders</a>
       {%- endif -%}
-      {%- if section.settings.show_contact and pages['contact'].url != blank -%}
-        <a class="kn-button kn-button--quiet" href="{{ pages['contact'].url }}">Contact us</a>
+      {%- if section.settings.show_contact and contact_url != blank -%}
+        <a class="kn-button kn-button--quiet" href="{{ contact_url }}">Contact us</a>
       {%- endif -%}
     </div>
   {%- endif -%}
 </div>
+{%- endif -%}
 
 {% stylesheet %}
   .kn-policy {
@@ -98,10 +103,28 @@
 
 {% schema %}
 {
-  "name": "Kitchenet information",
+  "name": "QuadHome information",
   "tag": "section",
   "enabled_on": { "templates": ["page"] },
   "settings": [
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": "Show on",
+      "info": "On the default page template: which page this belongs to. Hidden once that page has its own text in the Shopify admin.",
+      "options": [
+        { "value": "all", "label": "Every page" },
+        { "value": "about", "label": "About" },
+        { "value": "faq", "label": "FAQ" },
+        { "value": "shipping", "label": "Shipping" },
+        { "value": "returns", "label": "Returns" },
+        { "value": "track-order", "label": "Track order" },
+        { "value": "cookie-policy", "label": "Cookie policy" },
+        { "value": "privacy", "label": "Privacy" },
+        { "value": "terms", "label": "Terms" }
+      ],
+      "default": "all"
+    },
     {
       "type": "select",
       "id": "policy",
@@ -135,6 +158,6 @@
       ]
     }
   ],
-  "presets": [{ "name": "Kitchenet information" }]
+  "presets": [{ "name": "QuadHome information" }]
 }
 {% endschema %}
