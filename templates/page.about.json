@@ -1,0 +1,156 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "kitchenet-breadcrumbs",
+      "settings": {}
+    },
+    "main": {
+      "type": "section",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.background }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 32,
+        "padding-block-end": 8
+      }
+    },
+    "story": {
+      "type": "kitchenet-split",
+      "settings": {
+        "fallback_photo": "2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg",
+        "image_alt": "Five-blade scissors cutting red pepper over chopped spring onions",
+        "image_position": "right",
+        "heading": "Small discoveries, better everyday living",
+        "text": "We discover clever, useful and innovative products that make everyday life easier. The best ones solve a small problem so well that you reach for them every day."
+      }
+    },
+    "how": {
+      "type": "kitchenet-split",
+      "settings": {
+        "fallback_photo": "f0e8ee1f-c649-48ab-94ed-33b915149e7d.jpg",
+        "image_alt": "Five parallel blades snipping spring onions",
+        "image_position": "left",
+        "heading": "Useful first",
+        "text": "Every product here has a clear job to do. We explain what it does, what you receive and how to look after it, so you can decide with confidence.",
+        "button_label": "Explore products",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "values": {
+      "type": "kitchenet-features",
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "icon": "heart",
+            "heading": "Thoughtfully selected",
+            "text": "Products chosen for their usefulness."
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "icon": "lightning_bolt",
+            "heading": "Everyday innovation",
+            "text": "Clever solutions for everyday problems."
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "icon": "lock",
+            "heading": "Convenient shopping",
+            "text": "A simple and secure shopping experience."
+          }
+        },
+        "f4": {
+          "type": "feature",
+          "settings": {
+            "icon": "chat_bubble",
+            "heading": "Customer first",
+            "text": "Clear support, shipping and returns information."
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "heading": "Why shop with us"
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "story",
+    "how",
+    "values"
+  ]
+}

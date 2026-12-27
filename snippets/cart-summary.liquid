@@ -8,6 +8,8 @@
 {% render 'text-component-shimmer-styles' %}
 {% render 'cart-typography-styles' %}
 
+{% render 'kitchenet-shipping-progress' %}
+
 <div class="cart-totals">
   {% # We need to keep this node in place to allow morphing to work properly # %}
   <div class="cart-totals__original-container cart-primary-typography">
@@ -278,6 +280,14 @@
       {{ content_for_additional_checkout_buttons }}
     </div>
   {% endif %}
+
+  {%- liquid
+    assign is_drawer = false
+    if section_id == 'cart-drawer-section'
+      assign is_drawer = true
+    endif
+    render 'kitchenet-cart-extras', is_drawer: is_drawer
+  -%}
 </div>
 
 {% stylesheet %}

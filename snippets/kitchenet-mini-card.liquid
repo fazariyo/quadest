@@ -1,0 +1,33 @@
+{% doc %}
+  Compact product card: photo, title and price.
+
+  @param {product} product - The product to show.
+{% enddoc %}
+
+{% render 'kitchenet-base' %}
+
+<a class="kn-mini" href="{{ product.url }}">
+  <span class="kn-mini__media">
+    {%- if product.featured_image -%}
+      {{-
+        product.featured_image
+        | image_url: width: 600
+        | image_tag: widths: '120, 240, 400, 600', sizes: '(min-width: 750px) 300px, 45vw', loading: 'lazy', alt: ''
+      -}}
+    {%- endif -%}
+  </span>
+  <span class="kn-mini__text">
+    <span>{{ product.title | escape }}</span>
+    <span>
+      {%- if product.price_varies -%}
+        From {{ product.price_min | money }}
+      {%- else -%}
+        {{ product.price | money }}
+        {%- if product.compare_at_price > product.price %}
+          <span class="visually-hidden">Regular price</span>
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+      {%- endif -%}
+    </span>
+  </span>
+</a>

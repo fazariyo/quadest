@@ -1,0 +1,42 @@
+{% doc %}
+  Product suggestions inside the cart drawer. Loads once the shopper opens the drawer and stays hidden when
+  there is nothing to suggest.
+{% enddoc %}
+
+{% render 'kitchenet-base' %}
+
+{%- if cart.items.size > 0 -%}
+  <script src="{{ 'kitchenet-suggestions.js' | asset_url }}" type="module" fetchpriority="low"></script>
+  <kitchenet-cart-recs
+    class="kn kn-cart-recs"
+    data-url="{{ routes.product_recommendations_url }}?section_id=kitchenet-cart-suggestions&product_id={{ cart.items.first.product_id }}&limit=6"
+  ></kitchenet-cart-recs>
+{%- endif -%}
+
+{% stylesheet %}
+  .kn-cart-recs {
+    display: block;
+    min-height: 1px;
+  }
+
+  .kn-cart-recs h3 {
+    margin: 16px 0 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .kn-cart-recs ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0 0 16px;
+    list-style: none;
+  }
+
+  .kn-cart-recs .kn-mini {
+    grid-template-columns: 64px 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+{% endstylesheet %}

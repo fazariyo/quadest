@@ -1,0 +1,75 @@
+{% render 'kitchenet-base' %}
+
+{%- liquid
+  assign product = closest.product
+  assign facts = product.metafields.custom
+  assign benefits = facts.benefits.value
+-%}
+{%- if facts.introduction.value != blank or benefits.size > 0 -%}
+  <div class="kn kn-highlights" {{ block.shopify_attributes }}>
+    {%- if facts.introduction.value != blank -%}
+      <p>{{ facts.introduction.value | escape }}</p>
+    {%- endif -%}
+    {%- if benefits.size > 0 -%}
+      <ul role="list">
+        {%- for benefit in benefits limit: block.settings.limit -%}
+          <li>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>
+            {{ benefit | escape }}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="kn kn-note" {{ block.shopify_attributes }}>
+    Only visible in the editor: fill in this product's Introduction and Benefits metafields to show them here.
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .kn-highlights {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .kn-highlights p,
+  .kn-highlights ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kn-highlights ul {
+    display: grid;
+    gap: 8px;
+  }
+
+  .kn-highlights li {
+    display: flex;
+    gap: 10px;
+    line-height: 1.45;
+  }
+
+  .kn-highlights svg {
+    flex-shrink: 0;
+    margin-block-start: 2px;
+    color: var(--kn-accent);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kitchenet highlights",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the product's Introduction and Benefits metafields. Hidden while they are empty."
+    },
+    { "type": "range", "id": "limit", "label": "Benefits shown", "min": 2, "max": 6, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Kitchenet highlights" }]
+}
+{% endschema %}

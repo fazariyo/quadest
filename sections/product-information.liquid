@@ -332,8 +332,13 @@
       }
     }
 
-    .sticky-add-to-cart__bar .add-to-cart-text__content {
-      display: none;
+    /* Icon-only button: hidden visually, still read by screen readers */
+    sticky-add-to-cart[data-variant-available='true'] .add-to-cart-text__content {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
 
     .sticky-add-to-cart__info[data-has-image='false'] {

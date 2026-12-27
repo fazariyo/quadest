@@ -17,29 +17,41 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Welcome to our store",
+            "text": "Discover something smarter for everyday life",
             "font": "var(--font-subheading--family)",
-            "font_size": "0.75rem",
+            "font_size": "0.875rem",
             "letter_spacing": "normal",
             "case": "none"
+          },
+          "blocks": {}
+        },
+        "announcement_new": {
+          "type": "_announcement",
+          "settings": {
+            "text": "New discoveries added regularly",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.875rem",
+            "letter_spacing": "normal",
+            "case": "none",
+            "link": "shopify://collections/all"
           },
           "blocks": {}
         }
       },
       "block_order": [
-        "announcement_BxgCk9"
+        "announcement_BxgCk9",
+        "announcement_new"
       ],
       "name": "t:names.announcement_bar",
       "settings": {
-        "speed": 5,
+        "speed": 7,
         "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.background }}",
-        "divider_width": 1,
+        "background_color": "#182a1f",
+        "divider_width": 0,
         "divider_color": "{{ settings.color_palette.color2 }}",
-        "padding-block-start": 15,
-        "padding-block-end": 15
-      },
-      "disabled": true
+        "padding-block-start": 10,
+        "padding-block-end": 10
+      }
     },
     "header_section": {
       "type": "header",

@@ -25,6 +25,9 @@ class KitchenetProduct extends HTMLElement {
     this.idInput = this.form.querySelector('[name="id"]');
     this.mainButton = this.#one('[data-add]');
     this.track = this.#one('[data-track]');
+    this.quantityInput = this.#one('[data-quantity]');
+    this.dialog = this.#one('[data-zoom-dialog]');
+    this.#buildThumbs();
 
     this.addEventListener('change', this.#onChange, { signal });
     this.addEventListener('click', this.#onClick, { signal });
@@ -69,6 +72,62 @@ class KitchenetProduct extends HTMLElement {
     return Number(this.#one('[data-set]:checked')?.value ?? 1);
   }
 
+  get #quantity() {
+    return Math.max(1, Math.floor(Number(this.quantityInput.value)) || 1);
+  }
+
+  /** The visible photo of a slide. The first slide holds one photo per colour. */
+  #photo(slide) {
+    return slide.querySelector('[data-hero]:not([hidden]) img') ?? slide.querySelector('img');
+  }
+
+  /** Small copies of the slides, so the photos are only listed once in the page. */
+  #buildThumbs() {
+    const slides = Array.from(this.track.children);
+    if (slides.length < 2) return;
+    const thumbs = slides.map((slide, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'kn-thumb';
+      button.dataset.dot = String(index);
+      button.setAttribute('aria-label', `Show photo ${index + 1} of ${slides.length}`);
+      if (index === 0) button.setAttribute('aria-current', 'true');
+      return button;
+    });
+    this.#one('[data-thumbs]').replaceChildren(...thumbs);
+    this.#refreshThumbs();
+  }
+
+  #refreshThumbs() {
+    this.#all('.kn-thumb').forEach((thumb, index) => {
+      const photo = this.#photo(this.track.children[index]);
+      if (!photo || thumb.dataset.src === photo.src) return;
+      const image = photo.cloneNode();
+      image.sizes = '72px';
+      image.alt = '';
+      image.loading = 'lazy';
+      image.removeAttribute('fetchpriority');
+      thumb.dataset.src = photo.src;
+      thumb.replaceChildren(image);
+    });
+  }
+
+  #openZoom() {
+    const track = this.#one('[data-zoom-track]');
+    track.replaceChildren(
+      ...Array.from(this.track.children, (slide) => {
+        const image = this.#photo(slide)?.cloneNode();
+        if (!image) return '';
+        image.sizes = '100vw';
+        image.loading = 'eager';
+        return image;
+      })
+    );
+    this.dialog.showModal();
+    track.scrollTo({ left: this.#slide * track.clientWidth, behavior: 'instant' });
+    track.focus({ preventScroll: true });
+  }
+
   get #color() {
     return this.#one('[data-color]')?.value;
   }
@@ -99,6 +158,7 @@ class KitchenetProduct extends HTMLElement {
         history.replaceState(history.state, '', url);
       }
     }
+    if (event.target === this.quantityInput) this.quantityInput.value = String(this.#quantity);
     if (event.target.matches('[data-color], [data-set], [data-pair] input')) this.#update();
   };
 
@@ -114,6 +174,9 @@ class KitchenetProduct extends HTMLElement {
 
     this.#all('[data-hero]').forEach((hero) => (hero.hidden = hero.dataset.hero !== this.#color));
     this.#all('[data-sticky-image]').forEach((image) => (image.hidden = image.dataset.stickyImage !== this.#color));
+
+    this.#refreshThumbs();
+    this.#one('[data-quantity-label]').textContent = bundle ? 'Number of sets' : 'Quantity';
 
     if (variant) this.idInput.value = variant.id;
     this.mainButton.disabled = !available;
@@ -138,12 +201,20 @@ class KitchenetProduct extends HTMLElement {
   }
 
   #onClick = (event) => {
+    if (event.target.matches('.kn-gallery__slide img')) {
+      this.#openZoom();
+      return;
+    }
     const target = event.target.closest('button');
     if (!target) return;
     const slides = this.track.children.length;
     if (target.matches('[data-prev]')) this.#goTo((this.#slide - 1 + slides) % slides);
     else if (target.matches('[data-next]')) this.#goTo((this.#slide + 1) % slides);
-    else if (target.matches('[data-dot]')) this.#goTo(Number(target.dataset.dot));
+    else if (target.matches('[data-zoom]')) this.#openZoom();
+    else if (target.matches('[data-zoom-close]')) this.dialog.close();
+    else if (target.matches('[data-step]')) {
+      this.quantityInput.value = String(Math.max(1, this.#quantity + Number(target.dataset.step)));
+    } else if (target.matches('[data-dot]')) this.#goTo(Number(target.dataset.dot));
     else if (target.matches('[data-sticky-add]')) this.form.requestSubmit(this.mainButton);
   };
 
@@ -161,8 +232,8 @@ class KitchenetProduct extends HTMLElement {
     const index = Math.round(Math.abs(this.track.scrollLeft) / this.track.clientWidth);
     if (index === this.#slide) return;
     this.#slide = index;
-    this.#all('[data-dot]').forEach((dot, i) => {
-      if (i === index) dot.setAttribute('aria-current', 'true');
+    this.#all('[data-dot]').forEach((dot) => {
+      if (Number(dot.dataset.dot) === index) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
     });
   };
@@ -183,6 +254,7 @@ class KitchenetProduct extends HTMLElement {
     const buttons = [this.mainButton, this.#one('[data-sticky-add]')];
     buttons.forEach((button) => button.setAttribute('aria-busy', 'true'));
 
+    this.quantityInput.value = String(this.#quantity);
     const body = new FormData(this.form);
     const sections = Array.from(document.querySelectorAll('cart-items-component'), (item) => item.dataset.sectionId);
     body.set('sections', sections.filter(Boolean).join(','));

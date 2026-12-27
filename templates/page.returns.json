@@ -1,0 +1,110 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "kitchenet-breadcrumbs",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 20,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 32
+      }
+    },
+    "info": {
+      "type": "kitchenet-policy",
+      "blocks": {
+        "p1": {
+          "type": "part",
+          "settings": {
+            "heading": "How to start a return",
+            "hint": "Describe the steps, and the email address or form customers should use."
+          }
+        },
+        "p2": {
+          "type": "part",
+          "settings": {
+            "heading": "Return conditions",
+            "hint": "State the return window and the condition items must be in."
+          }
+        },
+        "p3": {
+          "type": "part",
+          "settings": {
+            "heading": "Refunds",
+            "hint": "State how and when refunds are paid, and who pays return postage."
+          }
+        },
+        "p4": {
+          "type": "part",
+          "settings": {
+            "heading": "Damaged or incorrect items",
+            "hint": "Describe what customers should send you and what you will do."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "policy": "returns",
+        "show_contact": true
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "info"
+  ]
+}

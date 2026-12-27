@@ -2117,5 +2117,33 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Promotions and delivery",
+    "settings": [
+      {
+        "type": "text",
+        "id": "free_shipping_thresholds",
+        "label": "Free shipping progress bar",
+        "info": "One amount per market, by country or currency: US:50, GBP:40, EUR:45. Fill in only amounts that match a free rate in Settings > Shipping and delivery. Empty hides the bar."
+      },
+      {
+        "type": "textarea",
+        "id": "delivery_estimates",
+        "label": "Delivery estimates",
+        "info": "One market per line, with country codes: US: Arrives in 5–13 business days. Separate codes with commas. Other countries see that options are shown at checkout."
+      },
+      {
+        "type": "range",
+        "id": "badge_new_days",
+        "label": "Show the New badge for",
+        "info": "0 hides it. Tag a product best-seller to show the Best seller badge.",
+        "min": 0,
+        "max": 90,
+        "step": 5,
+        "unit": "day",
+        "default": 30
+      }
+    ]
   }
 ]

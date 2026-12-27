@@ -23,7 +23,7 @@
           "type": "question",
           "settings": {
             "question": "What's included?",
-            "answer": "<p>Choose one, two or three pairs of five-blade herb scissors. Pick blue or green for each pair. Keep one for your kitchen and give the others as housewarming gifts.</p>"
+            "answer": "<p>Choose one, two or three pairs of five-blade herb scissors, and pick blue or green for each pair.</p>"
           }
         },
         "clean": {
@@ -32,10 +32,18 @@
             "question": "How do I clean them?",
             "answer": "<p>Rinse after use, hand wash with mild soap and dry thoroughly. Use a small brush to loosen herbs between the blades. Keep fingers away from the cutting edges.</p>"
           }
+        },
+        "size": {
+          "type": "question",
+          "settings": {
+            "question": "What are the size and material?",
+            "answer": "<ul><li>Blades: stainless steel</li><li>Size: 19.5 × 7.5 cm (7.7 × 3 in)</li><li>Weight: approximately 142 g (5 oz)</li><li>Colors: blue or green</li></ul>"
+          }
         }
       },
       "block_order": [
         "cut",
+        "size",
         "included",
         "clean"
       ],
@@ -136,14 +144,34 @@
         "heading": "Fresh prep in seconds",
         "text": "See how easy it is to add fresh ingredients to your everyday meals."
       }
+    },
+    "breadcrumbs": {
+      "type": "kitchenet-breadcrumbs",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "kitchenet-reviews",
+      "settings": {
+        "heading": "Customer reviews"
+      }
+    },
+    "recent": {
+      "type": "kitchenet-recently-viewed",
+      "settings": {
+        "heading": "Recently viewed",
+        "limit": 4
+      }
     }
   },
   "order": [
+    "breadcrumbs",
     "main",
     "features",
     "split_cutting",
     "split_steel",
     "quote",
-    "videos"
+    "videos",
+    "reviews",
+    "recent"
   ]
 }

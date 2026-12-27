@@ -1,0 +1,79 @@
+{% render 'kitchenet-base' %}
+
+{%- liquid
+  # Shows only when the collection exists and has products, so an empty category never appears.
+  assign row = section.settings.collection
+  if row == blank and section.settings.handle != blank
+    assign row = collections[section.settings.handle]
+  endif
+-%}
+{%- if row.products_count > 0 -%}
+  <div class="kn kn-wrap kn-space kn-row">
+    <div class="kn-head">
+      <h2 class="kn-title">{{ section.settings.heading | default: row.title | escape }}</h2>
+      <a class="kn-link" href="{{ row.url }}">
+        {{- section.settings.link_label | escape -}}
+        <span class="visually-hidden">: {{ row.title | escape }}</span>
+      </a>
+    </div>
+    <ul class="kn-row__grid" role="list">
+      {%- for product in row.products limit: section.settings.limit -%}
+        <li>
+          {% content_for 'block',
+            type: '_product-card',
+            id: 'card',
+            closest.product: product,
+            product_view_context: 'collection'
+          %}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="kn kn-wrap">
+    <p class="kn-note">
+      Only visible in the editor: "{{ section.settings.heading | escape }}" appears once the collection
+      {% if section.settings.handle != blank %}with the handle "{{ section.settings.handle | escape }}"{% endif %}
+      has products.
+    </p>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .kn-row__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kn-row__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 16px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kitchenet product row",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Collection handle when none is chosen",
+      "info": "For example best-sellers. The row stays hidden until that collection has products."
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Best sellers" },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "View all" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Kitchenet product row" }]
+}
+{% endschema %}

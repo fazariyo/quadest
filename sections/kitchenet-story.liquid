@@ -1,0 +1,88 @@
+{% render 'kitchenet-base' %}
+
+{%- liquid
+  assign facts = product.metafields.custom
+  assign story_image = product.images[1] | default: product.featured_image
+-%}
+{%- if facts.headline.value != blank or facts.problem.value != blank or facts.solution.value != blank -%}
+  <div class="kn kn-wrap kn-space kn-story">
+    {%- if story_image != blank -%}
+      <div class="kn-story__media kn-reveal">
+        {% render 'kitchenet-image', image: story_image, alt: product.title %}
+      </div>
+    {%- endif -%}
+    <div class="kn-story__text">
+      {%- if facts.headline.value != blank -%}
+        <h2 class="kn-title">{{ facts.headline.value | escape }}</h2>
+      {%- endif -%}
+      {%- if facts.problem.value != blank -%}
+        <p>{{ facts.problem.value | escape | newline_to_br }}</p>
+      {%- endif -%}
+      {%- if facts.solution.value != blank -%}
+        <p>{{ facts.solution.value | escape | newline_to_br }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="kn kn-wrap">
+    <p class="kn-note">
+      Only visible in the editor: this product's Headline, Everyday problem and How it helps metafields appear here.
+    </p>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .kn-story {
+    display: grid;
+    gap: 28px;
+  }
+
+  .kn-story__media {
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 24px;
+    background: var(--kn-band);
+  }
+
+  .kn-story__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kn-story__text {
+    display: grid;
+    align-content: center;
+    gap: 16px;
+    max-width: 480px;
+  }
+
+  .kn-story__text p {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kn-story {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 64px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kitchenet product story",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Fills itself from the product's Headline, Everyday problem and How it helps metafields."
+    }
+  ],
+  "presets": [{ "name": "Kitchenet product story" }]
+}
+{% endschema %}

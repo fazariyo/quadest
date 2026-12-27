@@ -1,0 +1,12 @@
+{%- comment -%} Fetched by kitchenet-suggestions.js through the Section Rendering API. {%- endcomment -%}
+{%- if product != blank -%}
+  {% render 'kitchenet-mini-card', product: product %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Kitchenet mini card",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": []
+}
+{% endschema %}

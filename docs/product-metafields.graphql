@@ -1,0 +1,74 @@
+mutation CreateProductMetafields {
+  introduction: metafieldDefinitionCreate(
+    definition: { name: "Introduction", namespace: "custom", key: "introduction", type: "multi_line_text_field", description: "One or two sentences on the main benefit. Shown under the price.", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  benefits: metafieldDefinitionCreate(
+    definition: { name: "Benefits", namespace: "custom", key: "benefits", type: "list.single_line_text_field", description: "Short benefits the product really delivers. Up to four are shown.", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  headline: metafieldDefinitionCreate(
+    definition: { name: "Headline", namespace: "custom", key: "headline", type: "single_line_text_field", description: "Heading of the story section.", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  problem: metafieldDefinitionCreate(
+    definition: { name: "Everyday problem", namespace: "custom", key: "problem", type: "multi_line_text_field", description: "The everyday problem this product addresses.", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  solution: metafieldDefinitionCreate(
+    definition: { name: "How it helps", namespace: "custom", key: "solution", type: "multi_line_text_field", description: "How the product solves it.", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  specifications: metafieldDefinitionCreate(
+    definition: { name: "Specifications", namespace: "custom", key: "specifications", type: "list.single_line_text_field", description: "One per entry, for example Material: Stainless steel", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  whats_included: metafieldDefinitionCreate(
+    definition: { name: "What is included", namespace: "custom", key: "whats_included", type: "list.single_line_text_field", description: "Everything in the package.", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  how_to_use: metafieldDefinitionCreate(
+    definition: { name: "How to use", namespace: "custom", key: "how_to_use", type: "multi_line_text_field", description: "", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  care: metafieldDefinitionCreate(
+    definition: { name: "Cleaning and care", namespace: "custom", key: "care", type: "multi_line_text_field", description: "", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  faqs: metafieldDefinitionCreate(
+    definition: { name: "FAQs", namespace: "custom", key: "faqs", type: "list.single_line_text_field", description: "One per entry, written as Question | Answer", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  multipacks: metafieldDefinitionCreate(
+    definition: { name: "Multi-packs", namespace: "custom", key: "multipacks", type: "list.product_reference", description: "Multi-pack products offered on this product page.", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+  pack_quantity: metafieldDefinitionCreate(
+    definition: { name: "Pack quantity", namespace: "custom", key: "pack_quantity", type: "number_integer", description: "On a multi-pack: how many units it contains.", ownerType: PRODUCT, pin: true }
+  ) {
+    createdDefinition { id }
+    userErrors { field message }
+  }
+}

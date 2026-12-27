@@ -1,0 +1,59 @@
+{% doc %}
+  Reassurance below the checkout button: secure checkout, policy links and, in the drawer, continue shopping.
+
+  @param {boolean} [is_drawer] - Show the button that closes the cart drawer.
+{% enddoc %}
+
+{%- liquid
+  assign shipping_url = shop.shipping_policy.url | default: pages['shipping'].url
+  assign returns_url = shop.refund_policy.url | default: pages['returns'].url
+-%}
+<div class="kn-cart-extras">
+  <p>
+    <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'lock' %}</svg>
+    Secure checkout, powered by Shopify
+  </p>
+  {%- if shipping_url != blank or returns_url != blank -%}
+    <p>
+      {%- if shipping_url != blank -%}<a href="{{ shipping_url }}">Shipping</a>{%- endif -%}
+      {%- if returns_url != blank -%}<a href="{{ returns_url }}">Returns and refunds</a>{%- endif -%}
+    </p>
+  {%- endif -%}
+  {%- if is_drawer -%}
+    <button type="button" class="kn-cart-extras__close" on:click="#cart-drawer/close">Continue shopping</button>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kn-cart-extras {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding-block-start: 12px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .kn-cart-extras p {
+    display: flex;
+    align-items: center;
+    gap: 6px 16px;
+    margin: 0;
+  }
+
+  .kn-cart-extras p svg {
+    margin-inline-end: -8px;
+  }
+
+  .kn-cart-extras a,
+  .kn-cart-extras__close {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+{% endstylesheet %}

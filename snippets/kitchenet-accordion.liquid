@@ -1,0 +1,25 @@
+{% doc %}
+  One accordion row. Renders nothing when the content is blank.
+
+  @param {string} title - The question or row heading.
+  @param {string} content - HTML shown when the row is open.
+  @param {boolean} [open] - Open on load.
+  @param {string} [attributes] - Theme editor attributes for the row.
+{% enddoc %}
+
+{%- assign body = content | strip -%}
+{%- if body != blank -%}
+  <details
+    class="kn-faq__item"
+    {% if open %}
+      open
+    {% endif %}
+    {{ attributes }}
+  >
+    <summary>
+      {{ title | escape }}
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4.5 7.5 5.5 5.5 5.5-5.5"/></svg>
+    </summary>
+    <div class="kn-faq__answer">{{ body }}</div>
+  </details>
+{%- endif -%}

@@ -1,5 +1,6 @@
 {% doc %}
-  Colours, headings and carousel dots shared by the Kitchenet sections.
+  Design tokens and components shared by every Kitchenet section and block:
+  headings, buttons, wrappers, product rows, accordions, carousel dots and the reveal effect.
 {% enddoc %}
 
 {% stylesheet %}
@@ -56,5 +57,226 @@
 
   .kn-dot[aria-current]::before {
     background: var(--kn-ink);
+  }
+
+  /* Layout */
+  .kn-wrap {
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+  }
+
+  .kn-space {
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+
+  .kn-title {
+    margin: 0;
+    font-size: clamp(1.75rem, 2.6vw, 2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .kn-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin-block-end: 28px;
+  }
+
+  .kn-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .kn-link:hover {
+    color: var(--kn-accent);
+  }
+
+  .kn :is(a, button, summary, input, select):focus-visible {
+    outline: 2px solid var(--kn-accent);
+    outline-offset: 2px;
+  }
+
+  .kn-note {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff4d6;
+    color: rgb(15 15 15);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  /* Buttons */
+  .kn-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 100px;
+    background: var(--kn-ink);
+    color: var(--kn-paper);
+    font: inherit;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .kn-button:hover {
+    background: rgb(52 52 52);
+  }
+
+  .kn-button:disabled,
+  .kn-button[aria-busy] {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .kn-button__icon {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .kn-button__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+
+  a.kn-button {
+    text-decoration: none;
+  }
+
+  .kn-button--quiet {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px currentcolor;
+    color: var(--kn-ink);
+  }
+
+  .kn-button--quiet:hover {
+    background: rgb(15 15 15 / 0.06);
+  }
+
+  /* Accordion */
+  .kn-faq__item {
+    border-block-start: 1px solid var(--kn-line);
+  }
+
+  .kn-faq__item:last-child {
+    border-block-end: 1px solid var(--kn-line);
+  }
+
+  .kn-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 16px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .kn-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .kn-faq summary svg {
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .kn-faq [open] > summary svg {
+    transform: rotate(180deg);
+  }
+
+  .kn-faq__answer {
+    padding-block-end: 18px;
+  }
+
+  .kn-faq__answer > :first-child {
+    margin-block-start: 0;
+  }
+
+  .kn-faq__answer > :last-child {
+    margin-block-end: 0;
+  }
+
+  /* Compact product cards: recently viewed and cart suggestions */
+  .kn-mini {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .kn-mini__media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: var(--kn-band);
+  }
+
+  .kn-mini__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .kn-mini:hover img {
+    transform: scale(1.03);
+  }
+
+  .kn-mini__text {
+    display: grid;
+    gap: 2px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .kn-mini s {
+    color: var(--kn-muted);
+  }
+
+  /* Reveal: scroll-driven, so it needs no JavaScript and never delays content */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .kn-reveal {
+        animation: kn-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+
+  @keyframes kn-reveal {
+    from {
+      opacity: 0.35;
+      transform: translateY(20px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kn-mini__media img,
+    .kn-button,
+    .kn-faq summary svg {
+      transition: none;
+    }
   }
 {% endstylesheet %}

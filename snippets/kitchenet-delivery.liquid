@@ -1,0 +1,76 @@
+{% doc %}
+  Delivery summary for the shopper's country.
+
+  The estimate comes from Theme settings > Promotions and delivery > Delivery estimates, one market per line
+  ("US: Arrives in 5–13 business days"). Countries without a line get a neutral message, so the page never
+  promises a price or a date that the store's shipping settings do not support.
+{% enddoc %}
+
+{%- liquid
+  assign country = localization.country.iso_code
+  assign estimate = ''
+  assign lines = settings.delivery_estimates | newline_to_br | strip_newlines | split: '<br />'
+  for line in lines
+    assign market = line | split: ':' | first
+    assign codes = market | upcase | remove: ' ' | split: ','
+    if codes contains country
+      assign prefix = market | append: ':'
+      assign estimate = line | remove_first: prefix | strip
+      break
+    endif
+  endfor
+
+  assign shipping_url = shop.shipping_policy.url
+  if shipping_url == blank
+    assign shipping_url = pages['shipping'].url
+  endif
+-%}
+<div class="kn-delivery">
+  <svg viewBox="0 0 20 20" width="22" height="22" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'truck' %}</svg>
+  <div>
+    <p class="kn-delivery__title">
+      Delivery
+      {%- if localization.country.name != blank %} to {{ localization.country.name | escape }}{% endif -%}
+    </p>
+    <p class="kn-delivery__text">
+      {% if estimate != blank -%}
+        {{ estimate | escape }}
+      {%- else -%}
+        Shipping options and costs for your address are shown at checkout, before you pay.
+      {%- endif %}
+      {% if shipping_url != blank and page.handle != 'shipping' %}
+        <a href="{{ shipping_url }}">Shipping details</a>
+      {% endif %}
+    </p>
+  </div>
+</div>
+
+{% stylesheet %}
+  .kn-delivery {
+    display: flex;
+    gap: 12px;
+    line-height: 1.45;
+  }
+
+  .kn-delivery > svg {
+    flex-shrink: 0;
+  }
+
+  .kn-delivery p {
+    margin: 0;
+  }
+
+  .kn-delivery__title {
+    font-weight: 650;
+  }
+
+  .kn-delivery__text {
+    font-size: 0.875rem;
+    color: var(--kn-help);
+  }
+
+  .kn-delivery__text a {
+    color: inherit;
+    text-underline-offset: 2px;
+  }
+{% endstylesheet %}

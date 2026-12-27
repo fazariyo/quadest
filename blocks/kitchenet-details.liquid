@@ -1,0 +1,107 @@
+{% render 'kitchenet-base' %}
+
+{%- comment -%}
+  Product facts from metafields. A row with no data is hidden, so nothing is ever guessed.
+  Specifications: one "Material: Stainless steel" per entry. FAQs: one "Question | Answer" per entry.
+{%- endcomment -%}
+{%- liquid
+  assign product = closest.product
+  assign facts = product.metafields.custom
+-%}
+{%- capture specifications -%}
+  {%- if facts.specifications.value.size > 0 -%}
+    <dl class="kn-specs">
+      {%- for line in facts.specifications.value -%}
+        {%- liquid
+          assign spec_label = line | split: ':' | first
+          assign spec_prefix = spec_label | append: ':'
+          assign spec_value = line | remove_first: spec_prefix | strip
+        -%}
+        <div>
+          <dt>{{ spec_label | escape }}</dt>
+          <dd>{{ spec_value | escape }}</dd>
+        </div>
+      {%- endfor -%}
+    </dl>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture included -%}
+  {%- if facts.whats_included.value.size > 0 -%}
+    <ul>
+      {%- for item in facts.whats_included.value -%}
+        <li>{{ item | escape }}</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="kn kn-faq kn-details" {{ block.shopify_attributes }}>
+  {% render 'kitchenet-accordion', title: 'Description', content: product.description, open: true %}
+  {% render 'kitchenet-accordion', title: 'Specifications', content: specifications %}
+  {% render 'kitchenet-accordion', title: "What's included", content: included %}
+  {%- assign usage = facts.how_to_use.value | escape | newline_to_br -%}
+  {% render 'kitchenet-accordion', title: 'How to use', content: usage %}
+  {%- assign care = facts.care.value | escape | newline_to_br -%}
+  {% render 'kitchenet-accordion', title: 'Cleaning and care', content: care %}
+  {%- for line in facts.faqs.value -%}
+    {%- liquid
+      assign faq_parts = line | split: '|'
+      assign faq_answer = faq_parts[1] | strip | escape
+      assign faq_question = faq_parts[0] | strip
+    -%}
+    {% render 'kitchenet-accordion', title: faq_question, content: faq_answer %}
+  {%- endfor -%}
+</div>
+{%- if request.design_mode and facts.specifications == blank -%}
+  <p class="kn kn-note">
+    Only visible in the editor: this product has no Specifications yet. Add its material, dimensions, weight, what's
+    included, usage and care in the product's metafields.
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .kn-details {
+    width: 100%;
+  }
+
+  .kn-specs {
+    display: grid;
+    margin: 0;
+  }
+
+  .kn-specs > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 16px;
+    padding-block: 10px;
+    border-block-start: 1px solid var(--kn-line);
+    line-height: 1.45;
+  }
+
+  .kn-specs > div:first-child {
+    border-block-start: 0;
+    padding-block-start: 0;
+  }
+
+  .kn-specs dt {
+    color: var(--kn-muted);
+  }
+
+  .kn-specs dd {
+    margin: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kitchenet product details",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the description plus the product's Specifications, What's included, How to use, Care and FAQs metafields."
+    }
+  ],
+  "presets": [{ "name": "Kitchenet product details" }]
+}
+{% endschema %}

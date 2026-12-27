@@ -1,0 +1,24 @@
+{%- comment -%}
+  Fetched by kitchenet-suggestions.js with the recommendations of a product in the cart. Skips products that are
+  already in the cart.
+{%- endcomment -%}
+{%- if recommendations.performed? and recommendations.products_count > 0 -%}
+  {%- assign in_cart = cart.items | map: 'product_id' -%}
+  {%- assign shown = 0 -%}
+  {%- for product in recommendations.products -%}
+    {%- if product.available and shown < 2 -%}
+      {%- unless in_cart contains product.id -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <li>{% render 'kitchenet-mini-card', product: product %}</li>
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Kitchenet suggestions",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": []
+}
+{% endschema %}

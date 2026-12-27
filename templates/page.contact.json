@@ -80,7 +80,7 @@
           "type": "contact-form",
           "settings": {
             "width": "custom",
-            "custom_width": 50,
+            "custom_width": 60,
             "width_mobile": "custom",
             "custom_width_mobile": 100,
             "input_style": "default",
@@ -94,7 +94,7 @@
               "type": "contact-form-submit-button",
               "static": true,
               "settings": {
-                "label": "Submit",
+                "label": "Send message",
                 "style_class": "button",
                 "width": "fit-content",
                 "custom_width": 100,
@@ -135,7 +135,7 @@
         "overlay_style": "solid",
         "gradient_direction": "to top",
         "padding-block-start": 32,
-        "padding-block-end": 84
+        "padding-block-end": 64
       }
     }
   },

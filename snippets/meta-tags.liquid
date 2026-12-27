@@ -15,7 +15,7 @@
 >
 <meta
   name="theme-color"
-  content=""
+  content="{{ settings.color_palette.background }}"
 >
 
 {%- liquid
@@ -57,19 +57,19 @@
 {%- if page_image -%}
   <meta
     property="og:image"
-    content="http:{{ page_image | image_url }}"
+    content="https:{{ page_image | image_url: width: 1200 }}"
   >
   <meta
     property="og:image:secure_url"
-    content="https:{{ page_image | image_url }}"
+    content="https:{{ page_image | image_url: width: 1200 }}"
   >
   <meta
     property="og:image:width"
-    content="{{ page_image.width }}"
+    content="1200"
   >
   <meta
     property="og:image:height"
-    content="{{ page_image.height }}"
+    content="{{ 1200 | divided_by: page_image.aspect_ratio | round }}"
   >
 {%- endif -%}
 
@@ -114,6 +114,13 @@
   rel="canonical"
   href="{{ canonical_url }}"
 >
+
+{%- if request.page_type == 'search' -%}
+  <meta
+    name="robots"
+    content="noindex, follow"
+  >
+{%- endif -%}
 
 {% if page_description %}
   <meta

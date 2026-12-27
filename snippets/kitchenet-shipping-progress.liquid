@@ -1,0 +1,72 @@
+{% doc %}
+  Progress towards free shipping in the cart.
+
+  Thresholds come from Theme settings > Promotions and delivery, for example "US:50, GBP:40, EUR:45".
+  A two-letter country code wins over a three-letter currency code. Nothing renders for a market without
+  a threshold, so the bar cannot advertise an offer that does not exist.
+{% enddoc %}
+
+{%- liquid
+  assign threshold = 0
+  assign by_currency = 0
+  assign entries = settings.free_shipping_thresholds | upcase | remove: ' ' | split: ','
+  for entry in entries
+    assign parts = entry | split: ':'
+    assign amount = parts[1] | times: 100 | round
+    if parts[0] == localization.country.iso_code
+      assign threshold = amount
+    elsif parts[0] == cart.currency.iso_code
+      assign by_currency = amount
+    endif
+  endfor
+  if threshold == 0
+    assign threshold = by_currency
+  endif
+-%}
+{%- if threshold > 0 and cart.item_count > 0 and cart.requires_shipping -%}
+  {%- liquid
+    assign remaining = threshold | minus: cart.total_price | at_least: 0
+    assign percent = cart.total_price | times: 100 | divided_by: threshold | at_most: 100
+  -%}
+  <div class="kn-progress">
+    <p role="status">
+      {%- if remaining > 0 -%}
+        You're only <strong>{{ remaining | money }}</strong> away from free shipping.
+      {%- else -%}
+        Your order qualifies for free shipping.
+      {%- endif -%}
+    </p>
+    <span class="kn-progress__track" aria-hidden="true"><span style="width: {{ percent }}%"></span></span>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .kn-progress {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    padding-block: 12px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .kn-progress p {
+    margin: 0;
+  }
+
+  .kn-progress__track {
+    display: block;
+    overflow: hidden;
+    height: 6px;
+    border-radius: 6px;
+    background: rgb(15 15 15 / 0.12);
+  }
+
+  .kn-progress__track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: rgb(44 101 65);
+    transition: width 0.4s ease;
+  }
+{% endstylesheet %}

@@ -1,0 +1,21 @@
+{% doc %}
+  Text of a product's merchandising badge, or nothing.
+  "Best seller" needs the product tag best-seller. "New" follows the publish date.
+
+  @param {product} product - The product on the card.
+{% enddoc %}
+
+{%- liquid
+  assign new_days = settings.badge_new_days | default: 0
+  if product.tags contains 'best-seller'
+    echo 'Best seller'
+  elsif new_days > 0 and product.published_at != blank
+    assign published = product.published_at | date: '%s' | plus: 0
+    assign cutoff = 'now' | date: '%s' | minus: 0
+    assign window = new_days | times: 86400
+    assign cutoff = cutoff | minus: window
+    if published > cutoff
+      echo 'New'
+    endif
+  endif
+-%}

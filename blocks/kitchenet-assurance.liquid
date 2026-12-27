@@ -1,0 +1,84 @@
+{% render 'kitchenet-base' %}
+
+{%- assign returns_url = shop.refund_policy.url | default: pages['returns'].url -%}
+<div class="kn kn-assurance" {{ block.shopify_attributes }}>
+  {% render 'kitchenet-delivery' %}
+  <ul role="list">
+    {%- if returns_url != blank -%}
+      <li>
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'return' %}</svg>
+        <a href="{{ returns_url }}">Returns and refunds</a>
+      </li>
+    {%- endif -%}
+    <li>
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'lock' %}</svg>
+      Secure checkout, powered by Shopify
+    </li>
+    {%- if pages['contact'].url != blank -%}
+      <li>
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'chat_bubble' %}</svg>
+        <a href="{{ pages['contact'].url }}">Ask us a question</a>
+      </li>
+    {%- endif -%}
+    {%- if pages['faq'].url != blank -%}
+      <li>
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'question_mark' %}</svg>
+        <a href="{{ pages['faq'].url }}">Frequently asked questions</a>
+      </li>
+    {%- endif -%}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .kn-assurance {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid var(--kn-tint-line);
+    border-radius: 14px;
+    background: var(--kn-tint);
+    color: var(--kn-deep);
+  }
+
+  .kn-assurance ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 0 0;
+    border-block-start: 1px solid var(--kn-tint-line);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    list-style: none;
+  }
+
+  .kn-assurance li {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .kn-assurance li svg {
+    flex-shrink: 0;
+    margin-inline-start: 1px;
+  }
+
+  .kn-assurance li a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kitchenet delivery info",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Delivery text comes from Theme settings > Promotions and delivery. Links appear once their policy or page exists."
+    }
+  ],
+  "presets": [{ "name": "Kitchenet delivery info" }]
+}
+{% endschema %}

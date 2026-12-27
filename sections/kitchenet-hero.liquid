@@ -1,0 +1,172 @@
+{% render 'kitchenet-base' %}
+
+{%- liquid
+  # The second button follows the New Arrivals collection once it has products; until then it
+  # opens the full catalogue sorted by newest, so it is never a dead link.
+  assign secondary_link = section.settings.secondary_link
+  if secondary_link == blank
+    assign arrivals = collections['new-arrivals']
+    if arrivals.products_count > 0
+      assign secondary_link = arrivals.url
+    else
+      assign secondary_link = routes.all_products_collection_url | append: '?sort_by=created-descending'
+    endif
+  endif
+-%}
+<div class="kn kn-hero">
+  <div class="kn-hero__panel">
+    <div class="kn-hero__text">
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <p>{{ section.settings.text | escape }}</p>
+      <div class="kn-hero__actions">
+        {%- if section.settings.primary_label != blank -%}
+          <a class="kn-button" href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}">
+            {{- section.settings.primary_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a class="kn-button kn-button--quiet" href="{{ secondary_link }}">
+            {{- section.settings.secondary_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="kn-hero__media">
+      {%- if section.settings.image != blank -%}
+        {{-
+          section.settings.image
+          | image_url: width: 2000
+          | image_tag:
+            widths: '500, 832, 1200, 1600, 2000',
+            sizes: '(min-width: 750px) 55vw, 100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: section.settings.image.alt
+        -}}
+      {%- else -%}
+        <img
+          src="{{ 'hf_20261214_125654_2f3f7abb-b8ee-4e8c-88c6-e5af21cf8352.jpg' | asset_url }}"
+          alt="{{ section.settings.image_alt | escape }}"
+          width="1600"
+          height="1600"
+          loading="eager"
+          fetchpriority="high"
+        >
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  /* Sized from the section, because an open cart drawer narrows the page */
+  .kn-hero {
+    container-type: inline-size;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding: 8px var(--page-margin) 0;
+  }
+
+  .kn-hero__panel {
+    display: grid;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--kn-tint);
+  }
+
+  .kn-hero__text {
+    display: grid;
+    align-content: center;
+    gap: 20px;
+    padding: 40px 24px;
+    color: var(--kn-deep);
+  }
+
+  .kn-hero h1 {
+    margin: 0;
+    font-size: clamp(2.125rem, 4.5cqi, 3.875rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  .kn-hero__text p {
+    margin: 0;
+    max-width: 30em;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .kn-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-start: 8px;
+  }
+
+  .kn-hero__media {
+    aspect-ratio: 5 / 4;
+  }
+
+  .kn-hero__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kn-hero__panel {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: min(620px, 74vh);
+    }
+
+    .kn-hero__text {
+      padding: 48px clamp(28px, 4.5cqi, 72px);
+    }
+
+    .kn-hero__media {
+      position: relative;
+      aspect-ratio: auto;
+    }
+
+    .kn-hero__media img {
+      position: absolute;
+      inset: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kitchenet hero",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Small Discoveries. Better Everyday Living." },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Explore clever essentials, thoughtful innovations and everyday products designed to make life a little easier."
+    },
+    { "type": "text", "id": "primary_label", "label": "First button", "default": "Explore Products" },
+    { "type": "url", "id": "primary_link", "label": "First button link", "info": "Empty links to all products." },
+    { "type": "text", "id": "secondary_label", "label": "Second button", "default": "Discover What's New" },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Second button link",
+      "info": "Empty links to New Arrivals, or to all products sorted by newest."
+    },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Alt text for the built-in photo",
+      "default": "Light blue five-blade prep scissors with a cleaning comb and chopped chives in soft daylight"
+    }
+  ],
+  "presets": [{ "name": "Kitchenet hero" }]
+}
+{% endschema %}
