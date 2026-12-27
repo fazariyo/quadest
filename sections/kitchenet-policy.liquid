@@ -13,6 +13,19 @@
   endcase
 -%}
 <div class="kn kn-wrap kn-policy">
+  <div class="kn-policy__side">{%- render 'quadhome-help-nav', current: page_kind -%}</div>
+  <div class="kn-policy__main">
+  {%- assign facts = section.blocks | where: 'type', 'fact' -%}
+  {%- if facts.size > 0 -%}
+    <ol class="kn-facts{% if section.settings.facts_are_steps %} kn-facts--steps{% endif %}" role="list">
+      {%- for block in facts -%}
+        <li {{ block.shopify_attributes }}>
+          <strong>{{ block.settings.value | escape }}</strong>
+          <span>{{ block.settings.label | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- endif -%}
   {%- if section.settings.show_delivery -%}
     <div class="kn-policy__delivery">{% render 'kitchenet-delivery' %}</div>
   {%- endif -%}
@@ -27,7 +40,8 @@
       Policies and it appears here and at checkout.
     </p>
   {%- endif -%}
-  {%- for block in section.blocks -%}
+  {%- assign parts = section.blocks | where: 'type', 'part' -%}
+  {%- for block in parts -%}
     {%- if block.settings.text != blank -%}
       <div class="kn-policy__part" {{ block.shopify_attributes }}>
         <h2 class="kn-policy__heading">{{ block.settings.heading | escape }}</h2>
@@ -50,20 +64,83 @@
       {%- endif -%}
     </div>
   {%- endif -%}
+  </div>
 </div>
 {%- endif -%}
 
 {% stylesheet %}
   .kn-policy {
     display: grid;
-    gap: 28px;
-    padding-block-end: clamp(48px, 7vw, 88px);
+    gap: 32px;
+    padding-block: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 48px);
   }
 
-  .kn-policy > * {
-    width: 100%;
-    max-width: 42rem;
-    margin-inline: auto;
+  .kn-policy__main {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .kn-policy__main > .rte,
+  .kn-policy__delivery {
+    margin-block-end: 24px;
+  }
+
+  .kn-facts {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kn-facts li {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 22px 24px;
+    border-radius: 16px;
+    background: var(--kn-tint);
+    color: var(--kn-deep);
+  }
+
+  .kn-facts strong {
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .kn-facts--steps li {
+    position: relative;
+    padding: 0 0 0 36px;
+    background: none;
+  }
+
+  .kn-facts--steps strong {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .kn-facts--steps li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 4px;
+    inset-inline-start: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--kn-accent);
+  }
+
+  .kn-facts--steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block: 26px -12px;
+    inset-inline-start: 8px;
+    width: 2px;
+    background: var(--kn-tint-line);
   }
 
   .kn-policy__delivery {
@@ -77,6 +154,8 @@
   .kn-policy__part {
     display: grid;
     gap: 8px;
+    padding-block: 24px;
+    border-block-start: 1px solid var(--kn-line);
   }
 
   .kn-policy__heading {
@@ -98,6 +177,44 @@
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    padding-block-start: 24px;
+    border-block-start: 1px solid var(--kn-line);
+  }
+
+  @media screen and (min-width: 750px) {
+    .kn-facts {
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+
+    .kn-policy__part {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 32px;
+    }
+
+    .kn-facts--steps li {
+      padding: 34px 12px 0 0;
+    }
+
+    .kn-facts--steps li:not(:last-child)::after {
+      inset-block: 12px auto;
+      inset-inline: 26px -4px;
+      width: auto;
+      height: 2px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .kn-policy {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 64px;
+    }
+
+    .kn-policy__side > * {
+      position: sticky;
+      top: 100px;
+    }
   }
 {% endstylesheet %}
 
@@ -140,9 +257,18 @@
     { "type": "richtext", "id": "intro", "label": "Introduction" },
     { "type": "checkbox", "id": "show_delivery", "label": "Show delivery summary for the shopper's country", "default": false },
     { "type": "checkbox", "id": "show_account", "label": "Show order history button", "default": false },
+    { "type": "checkbox", "id": "facts_are_steps", "label": "Show key facts as steps", "default": false },
     { "type": "checkbox", "id": "show_contact", "label": "Show contact button", "default": true }
   ],
   "blocks": [
+    {
+      "type": "fact",
+      "name": "Key fact",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Fact", "default": "14 days" },
+        { "type": "text", "id": "label", "label": "Explanation" }
+      ]
+    },
     {
       "type": "part",
       "name": "Topic",

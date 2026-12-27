@@ -21,7 +21,7 @@
 {%- endcapture -%}
 {%- assign rows = rows | strip -%}
 {%- if rows != blank -%}
-<div class="kn kn-wrap kn-space kn-questions">
+<div class="kn kn-wrap {% if section.settings.show_on == 'all' %}kn-space{% else %}kn-questions--group{% endif %} kn-questions">
   <div class="kn-questions__intro">
     {%- if section.settings.heading != blank -%}
       <h2 class="kn-title">{{ section.settings.heading | escape }}</h2>
@@ -44,6 +44,10 @@
   .kn-questions {
     display: grid;
     gap: 28px;
+  }
+
+  .kn-questions--group {
+    padding-block: clamp(20px, 2.5vw, 32px);
   }
 
   .kn-questions__intro {

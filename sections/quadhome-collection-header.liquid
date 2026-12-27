@@ -1,0 +1,39 @@
+{% render 'kitchenet-base' %}
+
+{%- liquid
+  assign title = collection.title
+  assign lead = collection.description
+  if collection.handle == 'all'
+    if section.settings.all_title != blank
+      assign title = section.settings.all_title
+    endif
+    if lead == blank
+      assign lead = section.settings.all_text | escape
+    endif
+  endif
+  assign image = collection.image | default: section.settings.image
+-%}
+<div class="kn kn-wrap qh-collection-header">
+  {%- render 'quadhome-band', title: title, lead: lead, image: image -%}
+</div>
+
+{% stylesheet %}
+  .qh-collection-header {
+    padding-block: 8px 28px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "QuadHome collection top",
+  "tag": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "paragraph", "content": "Shows the collection's own title, description and photo." },
+    { "type": "image_picker", "id": "image", "label": "Photo when the collection has none" },
+    { "type": "text", "id": "all_title", "label": "Title for all products" },
+    { "type": "textarea", "id": "all_text", "label": "Text for all products" }
+  ],
+  "presets": [{ "name": "QuadHome collection top" }]
+}
+{% endschema %}

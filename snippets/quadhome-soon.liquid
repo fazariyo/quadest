@@ -1,0 +1,72 @@
+{%- doc -%}
+  "More on the way" panel that fills a product grid while the store has only a few products.
+
+  @param {string} heading
+  @param {string} [text]
+  @param {object} [image]
+{%- enddoc -%}
+{%- if image != blank -%}
+  {{-
+    image
+    | image_url: width: 960
+    | image_tag: widths: '360, 480, 720, 960', sizes: '(min-width: 990px) 70vw, 100vw', loading: 'lazy', alt: ''
+  -}}
+{%- endif -%}
+<div class="qh-soon__text">
+  <h3>{{ heading | escape }}</h3>
+  <p>{{ text | escape }}</p>
+  <a class="kn-link" href="#FooterEmail">Get an email when they arrive</a>
+</div>
+
+{% stylesheet %}
+  .qh-soon {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    grid-column: 1 / -1;
+    min-height: 300px;
+    border-radius: 12px;
+    background: var(--kn-tint);
+  }
+
+  .qh-soon > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .qh-soon__text {
+    position: relative;
+    display: grid;
+    align-self: flex-end;
+    gap: 6px;
+    max-width: 380px;
+    margin: 12px;
+    padding: 20px 22px;
+    border-radius: 10px;
+    background: var(--kn-paper);
+  }
+
+  .qh-soon h3 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .qh-soon p {
+    margin: 0;
+  }
+
+  @media screen and (min-width: 990px) {
+    .qh-soon {
+      grid-column: var(--soon-start, 1) / -1;
+    }
+
+    .qh-soon__text {
+      margin: 20px;
+    }
+  }
+{% endstylesheet %}

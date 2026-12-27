@@ -8,7 +8,7 @@ What the theme needs from the Shopify admin. Anything missing stays hidden from 
 2. **"Free standard shipping"** is still in the search description of the 5-Blade Prep Scissors. Remove it or create a free rate.
 3. **Markets.** In Settings > Markets, add the UK and the EU, turn on local currencies, and set prices per market where you need them. Local currency checkout depends on Shopify Payments being available to your business. The country selector and all prices follow these settings. Shopify adds hreflang tags for markets with their own URLs.
 4. **Taxes.** Set up US sales tax and UK/EU VAT in Settings > Taxes and duties, with "include or exclude tax based on your customer's country" if you want VAT-inclusive prices. The theme never calculates tax.
-5. **Policies.** Fill in refund, shipping, privacy and terms in Settings > Policies. They appear in the footer, on the product page and at checkout. The scissors page promises "a free return within 14 days": make sure your refund policy says the same.
+5. **Policies.** Refund, shipping and terms are filled in with generic texts (copies in `docs/policies`). The privacy policy is the one Shopify wrote. Check all four in Settings > Policies, and have the terms and privacy texts reviewed for your business.
 6. **Store name, logo and favicon.** The theme shows "QuadHome" (Theme settings > Logo). Shopify emails and checkout still use the store name, "My Store": change it in Settings > General.
 
 ## Pages
@@ -19,7 +19,7 @@ To change the text, open the theme editor, go to that page and edit its sections
 
 The texts are generic. Check the times and promises in them: 14-day free returns, refunds within 10 business days, 1–3 business days to prepare an order, 5–13 business days for delivery, replies within 1–2 business days.
 
-Matching texts for Settings > Policies are in `docs/policies`. Paste them there so they also appear at checkout.
+If you change the times or promises on a page, change them in Settings > Policies too: checkout shows those texts.
 
 ## Collections and menu
 

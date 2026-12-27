@@ -14,51 +14,14 @@
     "footer_main": {
       "type": "kitchenet-footer",
       "settings": {
-        "heading": "New at QuadHome, by email"
-      }
-    },
-    "footer_utilities_jLGE8U": {
-      "type": "footer-utilities",
-      "blocks": {
-        "footer_copyright_jweRK8": {
-          "type": "footer-copyright",
-          "settings": {
-            "show_powered_by": false,
-            "font_size": "0.75rem",
-            "case": "none"
-          },
-          "blocks": {}
-        },
-        "social_links_Ew63Kq": {
-          "type": "social-links",
-          "settings": {
-            "facebook_url": "",
-            "instagram_url": "",
-            "youtube_url": "",
-            "tiktok_url": "",
-            "twitter_url": ""
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "footer_copyright_jweRK8",
-        "social_links_Ew63Kq"
-      ],
-      "name": "t:names.utilities",
-      "settings": {
-        "section_width": "page-width",
-        "gap": 24,
-        "divider_thickness": 0,
-        "divider_color": "{{ settings.color_palette.color2 }}",
-        "background_color": "#0f0f0f",
-        "padding-block-start": 20,
-        "padding-block-end": 48
+        "heading": "Make home easier, one find at a time.",
+        "text": "Get new products and offers by email. Unsubscribe whenever you like.",
+        "help_heading": "Need a hand?",
+        "help_text": "Ask about a product, an order or a return. We reply within 1–2 business days."
       }
     }
   },
   "order": [
-    "footer_main",
-    "footer_utilities_jLGE8U"
+    "footer_main"
   ]
 }

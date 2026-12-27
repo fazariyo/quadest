@@ -1,34 +1,38 @@
 {% render 'kitchenet-base' %}
 
 {%- capture kind -%}{%- render 'quadhome-page-kind', any: true -%}{%- endcapture -%}
-<div class="kn kn-wrap qh-page{% if kind == 'about' or kind == 'faq' %} qh-page--wide{% endif %}">
-  <h1 class="qh-page__title">{{ page.title | escape }}</h1>
-  {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+{%- capture ready_made -%}{%- render 'quadhome-page-kind' -%}{%- endcapture -%}
+{%- liquid
+  assign lead = ''
+  assign image = blank
+  for block in section.blocks
+    if block.settings.show_on == kind
+      assign image = block.settings.image
+      if ready_made != blank
+        assign lead = block.settings.lead | escape
+      endif
+      break
+    endif
+  endfor
+  # A short text on the page itself replaces the ready-made introduction; a long one gets its own column below
+  assign own_text = page.content | strip_html | strip
+  if own_text != blank and own_text.size < 300
+    assign lead = page.content
+  endif
+-%}
+<div class="kn kn-wrap qh-page">
+  {%- render 'quadhome-band', title: page.title, lead: lead, image: image -%}
+  {%- if own_text.size >= 300 -%}<div class="rte qh-page__content">{{ page.content }}</div>{%- endif -%}
 </div>
 
 {% stylesheet %}
   .qh-page {
-    display: grid;
-    gap: 20px;
-    padding-block: 32px 28px;
+    padding-block: 8px 12px;
   }
 
-  .qh-page > * {
-    width: 100%;
-    max-width: 42rem;
-    margin-inline: auto;
-  }
-
-  .qh-page--wide > * {
-    margin-inline: 0;
-  }
-
-  .qh-page__title {
-    margin-block: 0;
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+  .qh-page__content {
+    max-width: 46rem;
+    margin: clamp(32px, 5vw, 56px) auto clamp(40px, 6vw, 80px);
   }
 {% endstylesheet %}
 
@@ -37,6 +41,33 @@
   "name": "QuadHome page title",
   "tag": "section",
   "enabled_on": { "templates": ["page"] },
-  "settings": [{ "type": "paragraph", "content": "Shows the title and text of the page from the Shopify admin." }]
+  "settings": [{ "type": "paragraph", "content": "Shows the title and text of the page from the Shopify admin." }],
+  "blocks": [
+    {
+      "type": "intro",
+      "name": "Page",
+      "settings": [
+        {
+          "type": "select",
+          "id": "show_on",
+          "label": "Page",
+          "options": [
+            { "value": "about", "label": "About" },
+            { "value": "contact", "label": "Contact" },
+            { "value": "faq", "label": "FAQ" },
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "returns", "label": "Returns" },
+            { "value": "track-order", "label": "Track order" },
+            { "value": "cookie-policy", "label": "Cookie policy" },
+            { "value": "privacy", "label": "Privacy" },
+            { "value": "terms", "label": "Terms" }
+          ],
+          "default": "about"
+        },
+        { "type": "textarea", "id": "lead", "label": "Introduction" },
+        { "type": "image_picker", "id": "image", "label": "Photo" }
+      ]
+    }
+  ]
 }
 {% endschema %}

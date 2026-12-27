@@ -5,8 +5,10 @@
   if shelf == blank
     assign shelf = collections['all']
   endif
+  assign in_cart = cart.items | map: 'product_id'
   assign types = shelf.products | map: 'type' | compact | uniq | sort_natural
   assign low = 2500
+  assign filled = 0
   assign high = 5000
 -%}
 <script src="{{ 'quadhome-shop.js' | asset_url }}" type="module"></script>
@@ -17,7 +19,7 @@
     <a class="kn-link" href="{{ shelf.url }}">View all</a>
   </div>
 
-  {%- if shelf.products_count > 0 -%}
+  {%- if shelf.products_count > 0 and section.settings.show_tools -%}
     <form class="qh-shop__tools" data-tools role="search" aria-label="Filter products" hidden>
       <div class="qh-shop__row">
         <label class="qh-shop__search">
@@ -63,7 +65,9 @@
   {%- endif -%}
 
   <ul class="qh-shop__grid" role="list" data-grid>
-    {%- for product in shelf.products limit: 48 -%}
+    {%- for product in shelf.products limit: section.settings.limit -%}
+      {%- if section.settings.hide_cart_items and in_cart contains product.id -%}{%- continue -%}{%- endif -%}
+      {%- assign filled = filled | plus: 1 -%}
       <li
         data-product
         data-name="{{ product.title | escape }}"
@@ -82,20 +86,13 @@
         %}
       </li>
     {%- endfor -%}
-    {%- if shelf.products_count < 4 and section.settings.soon_heading != blank -%}
-      <li class="qh-soon" data-soon style="--filled: {{ shelf.products_count }}">
-        {%- if section.settings.soon_image != blank -%}
-          {{-
-            section.settings.soon_image
-            | image_url: width: 960
-            | image_tag: widths: '360, 480, 720, 960', sizes: '(min-width: 990px) 70vw, 50vw', loading: 'lazy', alt: ''
-          -}}
-        {%- endif -%}
-        <div class="qh-soon__text">
-          <h3>{{ section.settings.soon_heading | escape }}</h3>
-          <p>{{ section.settings.soon_text | escape }}</p>
-          <a class="kn-link" href="#FooterEmail">Get an email when they arrive</a>
-        </div>
+    {%- if filled < 4 and section.settings.soon_heading != blank -%}
+      <li class="qh-soon" data-soon style="--soon-start: {{ filled | plus: 1 }}">
+        {%- render 'quadhome-soon',
+          heading: section.settings.soon_heading,
+          text: section.settings.soon_text,
+          image: section.settings.soon_image
+        -%}
       </li>
     {%- endif -%}
   </ul>
@@ -224,47 +221,6 @@
     list-style: none;
   }
 
-  .qh-soon {
-    position: relative;
-    display: flex;
-    overflow: hidden;
-    grid-column: 1 / -1;
-    min-height: 300px;
-    border-radius: 12px;
-    background: var(--kn-tint);
-  }
-
-  .qh-soon img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .qh-soon__text {
-    position: relative;
-    display: grid;
-    align-self: flex-end;
-    gap: 6px;
-    max-width: 380px;
-    margin: 12px;
-    padding: 20px 22px;
-    border-radius: 10px;
-    background: var(--kn-paper);
-  }
-
-  .qh-soon h3 {
-    margin: 0;
-    font-size: 1.375rem;
-    font-weight: 500;
-    line-height: 1.2;
-  }
-
-  .qh-soon p {
-    margin: 0;
-  }
-
   .qh-shop__empty {
     display: grid;
     justify-items: start;
@@ -296,14 +252,6 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       column-gap: 16px;
     }
-
-    .qh-soon {
-      grid-column: span calc(4 - var(--filled)) / -1;
-    }
-
-    .qh-soon__text {
-      margin: 20px;
-    }
   }
 {% endstylesheet %}
 
@@ -318,8 +266,11 @@
       "type": "collection",
       "id": "collection",
       "label": "Collection",
-      "info": "Empty shows every product. New products and their product types appear in the filters by themselves. The first 48 are shown."
+      "info": "Empty shows every product. New products and their product types appear in the filters by themselves. "
     },
+    { "type": "range", "id": "limit", "label": "Most products to show", "min": 4, "max": 48, "step": 4, "default": 48 },
+    { "type": "checkbox", "id": "show_tools", "label": "Show search and filters", "default": true },
+    { "type": "checkbox", "id": "hide_cart_items", "label": "Leave out products already in the cart", "default": false },
     { "type": "header", "content": "While there are fewer than 4 products" },
     { "type": "text", "id": "soon_heading", "label": "Heading", "info": "Empty hides the panel." },
     { "type": "text", "id": "soon_text", "label": "Text" },

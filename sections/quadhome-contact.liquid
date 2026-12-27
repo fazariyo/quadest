@@ -3,6 +3,7 @@
 {%- capture kind -%}{%- render 'quadhome-page-kind', any: true -%}{%- endcapture -%}
 {%- if kind == 'contact' -%}
   <div class="kn kn-wrap qh-contact">
+    <div class="qh-contact__main">
     {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
     {% form 'contact', id: 'PageContact' %}
       {%- if form.posted_successfully? -%}
@@ -35,20 +36,90 @@
       </div>
       <button class="kn-button" type="submit">Send message</button>
     {% endform %}
+    </div>
+    <aside class="qh-contact__side">
+      <h2>Quick answers</h2>
+      <ul role="list">
+        {%- for block in section.blocks -%}
+          {%- capture help_url -%}{%- render 'quadhome-page-url', name: block.settings.page -%}{%- endcapture -%}
+          {%- if help_url != blank -%}
+            <li {{ block.shopify_attributes }}>
+              <a href="{{ help_url }}">
+                <svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor" aria-hidden="true">{% render 'icon', icon: block.settings.icon %}</svg>
+                <span><strong>{{ block.settings.title | escape }}</strong>{{ block.settings.text | escape }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </aside>
   </div>
 {%- endif -%}
 
 {% stylesheet %}
   .qh-contact {
     display: grid;
-    gap: 24px;
-    padding-block-end: clamp(48px, 7vw, 88px);
+    gap: 40px;
+    padding-block: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 48px);
   }
 
-  .qh-contact > * {
-    width: 100%;
-    max-width: 42rem;
-    margin-inline: auto;
+  .qh-contact__main {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+  }
+
+  .qh-contact__side {
+    align-self: start;
+    padding: 28px 24px 12px;
+    border-radius: 24px;
+    background: var(--kn-deep);
+    color: var(--kn-paper);
+  }
+
+  .qh-contact__side h2 {
+    margin: 0 0 8px;
+    color: inherit;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .qh-contact__side ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .qh-contact__side li + li {
+    border-block-start: 1px solid rgb(249 249 249 / 0.2);
+  }
+
+  .qh-contact__side a {
+    display: flex;
+    gap: 14px;
+    padding-block: 18px;
+    color: inherit;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .qh-contact__side svg {
+    flex-shrink: 0;
+  }
+
+  .qh-contact__side strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  .qh-contact__side a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .kn .qh-contact__side a:focus-visible {
+    outline-color: var(--kn-paper);
   }
 
   .qh-contact form {
@@ -111,6 +182,17 @@
       grid-column: 1 / -1;
     }
   }
+
+  @media screen and (min-width: 990px) {
+    .qh-contact {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 64px;
+    }
+
+    .qh-contact__side {
+      padding: 36px 36px 18px;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -121,6 +203,40 @@
   "settings": [
     { "type": "paragraph", "content": "Appears only on the contact page." },
     { "type": "richtext", "id": "text", "label": "Introduction" }
+  ],
+  "blocks": [
+    {
+      "type": "answer",
+      "name": "Quick answer",
+      "settings": [
+        {
+          "type": "select",
+          "id": "page",
+          "label": "Page",
+          "options": [
+            { "value": "track-order", "label": "Track order" },
+            { "value": "returns", "label": "Returns" },
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "faq", "label": "FAQ" }
+          ],
+          "default": "faq"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "map_pin", "label": "Pin" },
+            { "value": "return", "label": "Return" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "question_mark", "label": "Question" }
+          ],
+          "default": "question_mark"
+        },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
   ]
 }
 {% endschema %}

@@ -1,0 +1,87 @@
+{%- doc -%}
+  Links to the other help pages that exist, with the current one marked.
+
+  @param {string} current - Kind of the current page, from quadhome-page-kind.
+{%- enddoc -%}
+{%- assign entries = 'shipping:Shipping,returns:Returns and refunds,track-order:Track your order,faq:FAQs,contact:Contact us,cookie-policy:Cookie policy' | split: ',' -%}
+<nav class="qh-help" aria-label="Help">
+  <h2 class="qh-help__title">Help</h2>
+  <ul role="list">
+    {%- for entry in entries -%}
+      {%- assign parts = entry | split: ':' -%}
+      {%- capture help_url -%}{%- render 'quadhome-page-url', name: parts[0] -%}{%- endcapture -%}
+      {%- if help_url != blank -%}
+        <li>
+          <a
+            href="{{ help_url }}"
+            {% if parts[0] == current %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- parts[1] -}}
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</nav>
+
+{% stylesheet %}
+  .qh-help__title {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .qh-help ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .qh-help a {
+    display: block;
+    padding: 8px 16px;
+    border: 1px solid var(--kn-line);
+    border-radius: 100px;
+    color: inherit;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .qh-help a:hover {
+    border-color: var(--kn-ink);
+  }
+
+  .qh-help a[aria-current] {
+    border-color: var(--kn-deep);
+    background: var(--kn-deep);
+    color: var(--kn-paper);
+  }
+
+  @media screen and (min-width: 990px) {
+    .qh-help ul {
+      display: grid;
+      gap: 2px;
+    }
+
+    .qh-help a {
+      padding: 10px 16px;
+      border-color: transparent;
+      border-radius: 12px;
+    }
+
+    .qh-help a:hover {
+      border-color: transparent;
+      background: var(--kn-tint);
+    }
+
+    .qh-help a[aria-current]:hover {
+      background: var(--kn-deep);
+    }
+  }
+{% endstylesheet %}

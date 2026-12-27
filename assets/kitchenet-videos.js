@@ -6,12 +6,22 @@ class KitchenetVideos extends HTMLElement {
     this.addEventListener('click', this.#onClick);
     this.track.addEventListener('scroll', this.#onScroll, { passive: true });
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this.querySelectorAll('video').forEach((video) => {
-        video.autoplay = false;
-        video.pause();
-      });
-    }
+    // Videos load and play only while visible. With reduced motion they wait for a click.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) target.pause();
+          else if (!target.dataset.stopped) target.play().catch(() => {});
+        }
+      },
+      { threshold: 0.25 }
+    );
+    this.querySelectorAll('video').forEach((video) => this.observer.observe(video));
+  }
+
+  disconnectedCallback() {
+    this.observer?.disconnect();
   }
 
   #onClick = (event) => {
@@ -24,8 +34,13 @@ class KitchenetVideos extends HTMLElement {
     }
     const video = button.querySelector('video');
     if (!video) return;
-    if (video.paused) video.play();
-    else video.pause();
+    if (video.paused) {
+      delete video.dataset.stopped;
+      video.play().catch(() => {});
+    } else {
+      video.dataset.stopped = 'true';
+      video.pause();
+    }
   };
 
   #onScroll = () => {

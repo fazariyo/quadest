@@ -15,6 +15,91 @@
     },
     "title": {
       "type": "quadhome-page-title",
+      "blocks": {
+        "about": {
+          "type": "intro",
+          "settings": {
+            "show_on": "about",
+            "lead": "We bring together useful things for every room, so everyday life at home takes less effort.",
+            "image": "shopify://shop_images/quadhome-living-room.jpg"
+          }
+        },
+        "contact": {
+          "type": "intro",
+          "settings": {
+            "show_on": "contact",
+            "lead": "Questions about a product, an order or a return? Send us a message and we will reply within 1–2 business days.",
+            "image": "shopify://shop_images/quadhome-shelf.jpg"
+          }
+        },
+        "faq": {
+          "type": "intro",
+          "settings": {
+            "show_on": "faq",
+            "lead": "Quick answers about orders, delivery, payment and returns.",
+            "image": "shopify://shop_images/quadhome-table.jpg"
+          }
+        },
+        "shipping": {
+          "type": "intro",
+          "settings": {
+            "show_on": "shipping",
+            "lead": "How we prepare, send and track your order.",
+            "image": "shopify://shop_images/quadhome-living-room.jpg"
+          }
+        },
+        "returns": {
+          "type": "intro",
+          "settings": {
+            "show_on": "returns",
+            "lead": "Changed your mind? You have 14 days to ask for a return.",
+            "image": "shopify://shop_images/quadhome-bedroom.jpg"
+          }
+        },
+        "track_order": {
+          "type": "intro",
+          "settings": {
+            "show_on": "track-order",
+            "lead": "Follow your parcel from our door to yours.",
+            "image": "shopify://shop_images/quadhome-kitchen.jpg"
+          }
+        },
+        "cookie_policy": {
+          "type": "intro",
+          "settings": {
+            "show_on": "cookie-policy",
+            "lead": "What cookies this store uses, and the choices you have.",
+            "image": "shopify://shop_images/quadhome-table.jpg"
+          }
+        },
+        "privacy": {
+          "type": "intro",
+          "settings": {
+            "show_on": "privacy",
+            "lead": "What personal information we collect, and how we use it.",
+            "image": "shopify://shop_images/quadhome-table.jpg"
+          }
+        },
+        "terms": {
+          "type": "intro",
+          "settings": {
+            "show_on": "terms",
+            "lead": "The rules that apply when you use this store or place an order.",
+            "image": "shopify://shop_images/quadhome-table.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "about",
+        "contact",
+        "faq",
+        "shipping",
+        "returns",
+        "track_order",
+        "cookie_policy",
+        "privacy",
+        "terms"
+      ],
       "settings": {}
     },
     "about_story": {
@@ -267,6 +352,27 @@
     "shipping_info": {
       "type": "kitchenet-policy",
       "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "value": "1–3 business days",
+            "label": "to prepare your order"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "value": "5–13 business days",
+            "label": "for delivery after it ships"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "value": "Tracked",
+            "label": "with a link by email"
+          }
+        },
         "p1": {
           "type": "part",
           "settings": {
@@ -318,6 +424,9 @@
         }
       },
       "block_order": [
+        "f1",
+        "f2",
+        "f3",
         "p1",
         "p2",
         "p3",
@@ -330,12 +439,34 @@
         "policy": "none",
         "show_delivery": false,
         "show_contact": true,
-        "show_on": "shipping"
+        "show_on": "shipping",
+        "facts_are_steps": false
       }
     },
     "returns_info": {
       "type": "kitchenet-policy",
       "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "value": "14 days",
+            "label": "to ask for a return"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "value": "Free",
+            "label": "return for unused items"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "value": "10 business days",
+            "label": "for your refund once approved"
+          }
+        },
         "p1": {
           "type": "part",
           "settings": {
@@ -394,6 +525,9 @@
         }
       },
       "block_order": [
+        "f1",
+        "f2",
+        "f3",
         "p1",
         "p2",
         "p3",
@@ -406,12 +540,41 @@
       "settings": {
         "policy": "none",
         "show_contact": true,
-        "show_on": "returns"
+        "show_on": "returns",
+        "facts_are_steps": false
       }
     },
     "track_order_info": {
       "type": "kitchenet-policy",
       "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "value": "Confirmed",
+            "label": "We have your order and are preparing it. This takes 1–3 business days."
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "value": "On its way",
+            "label": "The carrier has your parcel. Delivery usually takes 5–13 business days."
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "value": "Out for delivery",
+            "label": "Your parcel should arrive today."
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "value": "Delivered",
+            "label": "Can’t find it? Ask your neighbors, then contact us."
+          }
+        },
         "p1": {
           "type": "part",
           "settings": {
@@ -426,13 +589,6 @@
             "text": "<p>Sign in with the email address you used at checkout to see your orders and their status.</p>"
           }
         },
-        "p3": {
-          "type": "part",
-          "settings": {
-            "heading": "What the updates mean",
-            "text": "<ul><li><strong>Confirmed:</strong> we have your order and are preparing it. This takes 1–3 business days.</li><li><strong>On its way:</strong> the carrier has your parcel. Delivery usually takes 5–13 business days.</li><li><strong>Out for delivery:</strong> your parcel should arrive that day.</li><li><strong>Delivered:</strong> the carrier has dropped it off. If you cannot find it, ask your neighbors, then contact us.</li></ul>"
-          }
-        },
         "p4": {
           "type": "part",
           "settings": {
@@ -442,16 +598,20 @@
         }
       },
       "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
         "p1",
         "p2",
-        "p3",
         "p4"
       ],
       "settings": {
         "policy": "none",
         "show_account": true,
         "show_contact": true,
-        "show_on": "track-order"
+        "show_on": "track-order",
+        "facts_are_steps": true
       }
     },
     "cookie_policy_info": {
@@ -693,9 +853,51 @@
     },
     "contact": {
       "type": "quadhome-contact",
-      "settings": {
-        "text": "<p>Questions about a product, an order or a return? Send us a message and we will reply within 1–2 business days.</p>"
-      }
+      "settings": {},
+      "blocks": {
+        "track": {
+          "type": "answer",
+          "settings": {
+            "page": "track-order",
+            "icon": "map_pin",
+            "title": "Where is my order?",
+            "text": "See what each tracking update means."
+          }
+        },
+        "returns": {
+          "type": "answer",
+          "settings": {
+            "page": "returns",
+            "icon": "return",
+            "title": "How do I return something?",
+            "text": "You have 14 days to ask for a return."
+          }
+        },
+        "shipping": {
+          "type": "answer",
+          "settings": {
+            "page": "shipping",
+            "icon": "truck",
+            "title": "When will it arrive?",
+            "text": "Usually 5–13 business days after shipping."
+          }
+        },
+        "faq": {
+          "type": "answer",
+          "settings": {
+            "page": "faq",
+            "icon": "question_mark",
+            "title": "Something else?",
+            "text": "Read the answers to common questions."
+          }
+        }
+      },
+      "block_order": [
+        "track",
+        "returns",
+        "shipping",
+        "faq"
+      ]
     }
   },
   "order": [

@@ -9,12 +9,24 @@
   <div class="kn-videos__track" data-track tabindex="0" role="group" aria-label="{{ section.settings.heading | escape }}">
     {%- for block in section.blocks -%}
       <div class="kn-videos__item" {{ block.shopify_attributes }}>
+        {%- liquid
+          # Plays once it scrolls into view (kitchenet-videos.js), so it never slows the page down.
+          assign theme_video = block.settings.theme_video
+        -%}
         {%- if block.settings.video != blank -%}
           <button type="button" class="kn-videos__play" aria-label="{{ block.settings.label | escape }}">
-            <video autoplay muted loop playsinline preload="metadata">
+            <video muted loop playsinline preload="none" poster="{{ block.settings.video.preview_image | image_url: width: 600 }}">
               {%- for source in block.settings.video.sources -%}
                 <source src="{{ source.url }}" type="{{ source.mime_type }}">
               {%- endfor -%}
+            </video>
+          </button>
+        {%- elsif theme_video != blank and theme_video != 'none' -%}
+          {%- assign video_file = theme_video | append: '.mp4' -%}
+          {%- assign poster_file = theme_video | append: '.jpg' -%}
+          <button type="button" class="kn-videos__play" aria-label="{{ block.settings.label | escape }}">
+            <video muted loop playsinline preload="none" poster="{{ poster_file | asset_url }}">
+              <source src="{{ video_file | asset_url }}" type="video/mp4">
             </video>
           </button>
         {%- else -%}
@@ -174,7 +186,19 @@
       "type": "video",
       "name": "Video",
       "settings": [
-        { "type": "video", "id": "video", "label": "Video" },
+        { "type": "video", "id": "video", "label": "Video", "info": "Replaces the built-in video." },
+        {
+          "type": "select",
+          "id": "theme_video",
+          "label": "Built-in video",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "quadhome-scissors-1", "label": "Scissors 1" },
+            { "value": "quadhome-scissors-2", "label": "Scissors 2" },
+            { "value": "quadhome-scissors-3", "label": "Scissors 3" }
+          ],
+          "default": "none"
+        },
         { "type": "text", "id": "label", "label": "Description for screen readers" },
         {
           "type": "select",

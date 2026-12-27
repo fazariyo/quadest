@@ -30,6 +30,7 @@
 %}
 
 {% render 'collection-wrapper-styles' %}
+{% render 'kitchenet-base' %}
 
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
@@ -77,6 +78,16 @@
               %}
             </li>
           {% endfor %}
+          {% comment %} QuadHome: fills the grid while the collection has only a few products {% endcomment %}
+          {% if collection.products_count < 3 and collection.products.size == collection.all_products_count and section.settings.soon_heading != blank %}
+            <li class="kn qh-soon" style="--soon-start: {{ collection.products.size | plus: 1 }}">
+              {% render 'quadhome-soon',
+                heading: section.settings.soon_heading,
+                text: section.settings.soon_text,
+                image: section.settings.soon_image
+              %}
+            </li>
+          {% endif %}
         {% endcapture %}
 
         {% render 'product-grid',
@@ -267,7 +278,11 @@
       "step": 1,
       "unit": "px",
       "default": 8
-    }
+    },
+    { "type": "header", "content": "While there are fewer than 3 products" },
+    { "type": "text", "id": "soon_heading", "label": "Heading", "info": "Empty hides the panel." },
+    { "type": "text", "id": "soon_text", "label": "Text" },
+    { "type": "image_picker", "id": "soon_image", "label": "Photo" }
   ],
   "presets": []
 }
