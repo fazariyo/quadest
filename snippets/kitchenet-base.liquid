@@ -4,7 +4,8 @@
 {% enddoc %}
 
 {% stylesheet %}
-  .kn {
+  /* :where keeps this below every section's own styles, whatever order Shopify loads them in */
+  :where(.kn) {
     --kn-ink: rgb(15 15 15);
     --kn-paper: rgb(249 249 249);
     --kn-deep: rgb(24 42 31);

@@ -12,7 +12,8 @@
   {%- assign footer_handles = 'best-sellers,new-arrivals,kitchen-essentials,home-living,everyday-gadgets' | split: ',' -%}
   {%- for handle in footer_handles -%}
     {%- assign item = collections[handle] -%}
-    {%- if item.products_count > 0 -%}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{%- endif -%}
+    {%- assign item_count = item.products_count | plus: 0 -%}
+    {%- if item_count > 0 -%}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{%- endif -%}
   {%- endfor -%}
   <li><a href="{{ routes.search_url }}">Search</a></li>
 {%- endcapture -%}

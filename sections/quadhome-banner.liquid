@@ -47,7 +47,8 @@
           -}}
         {%- endif -%}
         {%- if block.settings.title != blank -%}
-          {%- if room.products_count > 0 -%}
+          {%- assign room_count = room.products_count | plus: 0 -%}
+          {%- if room_count > 0 -%}
             <a class="qh-room__label" href="{{ room.url }}">{{ block.settings.title | escape }}</a>
           {%- else -%}
             <span class="qh-room__label">{{ block.settings.title | escape }}</span>

@@ -19,7 +19,7 @@
     <a class="kn-link" href="{{ shelf.url }}">View all</a>
   </div>
 
-  {%- if shelf.products_count > 0 and section.settings.show_tools -%}
+  {%- if shelf.products.size > 0 and section.settings.show_tools -%}
     <form class="qh-shop__tools" data-tools role="search" aria-label="Filter products" hidden>
       <div class="qh-shop__row">
         <label class="qh-shop__search">

@@ -6,7 +6,8 @@
   assign secondary_link = section.settings.secondary_link
   if secondary_link == blank
     assign arrivals = collections['new-arrivals']
-    if arrivals.products_count > 0
+    assign arrivals_count = arrivals.products_count | plus: 0
+    if arrivals_count > 0
       assign secondary_link = arrivals.url
     else
       assign secondary_link = routes.all_products_collection_url | append: '?sort_by=created-descending'

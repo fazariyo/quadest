@@ -9,7 +9,8 @@
       endif
       assign tile_image = tile.featured_image | default: tile.products.first.featured_image
     -%}
-    {%- if tile.products_count > 0 -%}
+    {%- assign tile_count = tile.products_count | plus: 0 -%}
+    {%- if tile_count > 0 -%}
       <li {{ block.shopify_attributes }}>
         <a href="{{ tile.url }}" class="kn-tile">
           <span class="kn-tile__media">

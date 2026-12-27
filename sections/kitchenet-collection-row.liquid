@@ -6,8 +6,10 @@
   if row == blank and section.settings.handle != blank
     assign row = collections[section.settings.handle]
   endif
+  # A collection that does not exist gives an empty text here, so turn it into a number first
+  assign row_count = row.products_count | plus: 0
 -%}
-{%- if row.products_count > 0 -%}
+{%- if row_count > 0 -%}
   <div class="kn kn-wrap kn-space kn-row">
     <div class="kn-head">
       <h2 class="kn-title">{{ section.settings.heading | default: row.title | escape }}</h2>
