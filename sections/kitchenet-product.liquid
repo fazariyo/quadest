@@ -57,10 +57,10 @@
               assign hero_asset = blank
               if use_bundled_photos
                 assign hero_asset = 'hf_20261214_125654_2f3f7abb-b8ee-4e8c-88c6-e5af21cf8352.jpg'
-                assign hero_alt = 'Light blue Kitchenet 5-Blade Prep Scissors with a matching cleaning comb and chopped chives.'
+                assign hero_alt = 'Light blue QuadHome 5-Blade Prep Scissors with a matching cleaning comb and chopped chives.'
                 if value == 'Green'
                   assign hero_asset = 'hf_20261214_125432_e6025e7e-6418-4565-bc00-1f9912b74f3a.jpg'
-                  assign hero_alt = 'Green Kitchenet 5-Blade Prep Scissors with a matching cleaning comb and chopped chives.'
+                  assign hero_alt = 'Green QuadHome 5-Blade Prep Scissors with a matching cleaning comb and chopped chives.'
                 endif
               else
                 assign hero_image = hero_image | default: product.featured_image
@@ -104,19 +104,19 @@
           <div class="kn-gallery__slide">
             {% render 'kitchenet-image',
               asset: '8_7be559c5-7bd2-4f16-a365-5e767d39ed32.jpg',
-              alt: 'Kitchenet 5-Blade Prep Scissors'
+              alt: 'QuadHome 5-Blade Prep Scissors'
             %}
           </div>
           <div class="kn-gallery__slide">
             {% render 'kitchenet-image',
               asset: '2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg',
-              alt: 'Kitchenet five-blade scissors cutting red pepper over chopped spring onions'
+              alt: 'QuadHome five-blade scissors cutting red pepper over chopped spring onions'
             %}
           </div>
           <div class="kn-gallery__slide">
             {% render 'kitchenet-image',
               asset: '6_a08c4b7a-d94d-4215-bb27-de864b7d6b84_trans.jpg',
-              alt: 'Green Kitchenet prep scissors with a blade cover and cleaning comb. Dimensions 19.5 × 7.5 cm, weight approximately 142 g.'
+              alt: 'Green QuadHome prep scissors with a blade cover and cleaning comb. Dimensions 19.5 × 7.5 cm, weight approximately 142 g.'
             %}
           </div>
         {%- else -%}
