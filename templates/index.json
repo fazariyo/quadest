@@ -304,7 +304,7 @@
           "type": "question",
           "settings": {
             "question": "Where do you deliver?",
-            "answer": "<p>We currently deliver within the United States. Any other country we add will appear at checkout, together with its delivery options and costs.</p>"
+            "answer": "<p>We deliver to the United States, the United Kingdom and all European Union countries. Standard shipping is a flat $4.95 per order.</p>"
           }
         },
         "time": {

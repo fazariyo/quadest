@@ -4,7 +4,7 @@ What the theme needs from the Shopify admin. Anything missing stays hidden from 
 
 ## Before launch
 
-1. **Shipping.** On 27 December 2026 the only shipping zone was the United States, with one flat rate of PKR 4,619, named "معیاری". Rename that rate in English, check its amount, and add zones for the UK and the EU countries you serve. Until then customers there cannot check out.
+1. **Shipping.** Standard shipping is $4.95 per order for the United States, the United Kingdom and the 27 EU countries The rates are set on each market in Settings > Markets, not in the general shipping profile. To add a country, add it to an active market whose shipping rate is linked to the store's location; without that link, products show as sold out there.
 2. **"Free standard shipping"** is still in the search description of the 5-Blade Prep Scissors. Remove it or create a free rate.
 3. **Markets.** In Settings > Markets, add the UK and the EU, turn on local currencies, and set prices per market where you need them. Local currency checkout depends on Shopify Payments being available to your business. The country selector and all prices follow these settings. Shopify adds hreflang tags for markets with their own URLs.
 4. **Taxes.** Set up US sales tax and UK/EU VAT in Settings > Taxes and duties, with "include or exclude tax based on your customer's country" if you want VAT-inclusive prices. The theme never calculates tax.

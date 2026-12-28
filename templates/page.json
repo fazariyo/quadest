@@ -224,7 +224,7 @@
           "type": "question",
           "settings": {
             "question": "Where do you deliver?",
-            "answer": "<p>We currently deliver within the United States. Any other country we add will appear at checkout, together with its delivery options and costs.</p>"
+            "answer": "<p>We deliver to the United States, the United Kingdom and all European Union countries. Standard shipping is a flat $4.95 per order.</p>"
           }
         },
         "time": {
@@ -245,7 +245,7 @@
           "type": "question",
           "settings": {
             "question": "Will I pay customs duties or import taxes?",
-            "answer": "<p>Not on orders within the United States. If we deliver to your country in the future, checkout will show the taxes that apply. Your local customs office may charge import fees separately.</p>"
+            "answer": "<p>Not on orders within the United States. For the United Kingdom and the European Union, checkout shows any taxes we collect. Your local customs office may charge import taxes or fees separately.</p>"
           }
         }
       },
@@ -377,7 +377,7 @@
           "type": "part",
           "settings": {
             "heading": "Where we deliver",
-            "text": "<p>We currently deliver within the United States. When we add more countries, they will appear at checkout.</p>"
+            "text": "<p>We deliver to the United States, the United Kingdom and all European Union countries.</p>"
           }
         },
         "p2": {
