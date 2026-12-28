@@ -97,25 +97,25 @@
         "v1": {
           "type": "video",
           "settings": {
-            "label": "Flour duster sieve demonstration 1",
+            "label": "The open sieve scoops flour from a bowl with its solid half, then closes.",
             "fallback_photo": "none",
-            "theme_video": "none"
+            "theme_video": "quadhome-sieve-1"
           }
         },
         "v2": {
           "type": "video",
           "settings": {
-            "label": "Flour duster sieve demonstration 2",
+            "label": "The closed sieve dusts a first strip of flour over a dark baking tray.",
             "fallback_photo": "none",
-            "theme_video": "none"
+            "theme_video": "quadhome-sieve-2"
           }
         },
         "v3": {
           "type": "video",
           "settings": {
-            "label": "Flour duster sieve demonstration 3",
+            "label": "The sieve finishes an even layer of flour across the baking tray.",
             "fallback_photo": "none",
-            "theme_video": "none"
+            "theme_video": "quadhome-sieve-3"
           }
         }
       },

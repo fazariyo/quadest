@@ -33,7 +33,7 @@ The 2-pair and 3-pair scissors are **Unlisted**: they are sold through the pack 
 
 The sieve uses the `flour-sieve` product template. Its sets are variants of one product: the option is named **Set** and each value starts with the number of sieves (`2 sieves`). Change prices on the variants; the page works out the price per sieve.
 
-- **Videos:** in the theme editor, open the sieve page and choose a video in each block of "See it in action". Customers do not see the section until a video is added.
+- **Videos:** "See it in action" plays the three built-in sieve videos. To replace one, choose a video in its block in the theme editor.
 - **Free shipping:** once Settings > Shipping has a free rate, tick "Say Free standard shipping" in the product section.
 
 ## Photos
