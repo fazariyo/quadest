@@ -6,15 +6,24 @@
   assign color_index = color_option.position | default: 1 | minus: 1
   assign current_color = current.options[color_index]
 
-  # Each bundle is its own product, so checkout charges the bundle price.
+  # A product with a "Set" option ("1 sieve", "2 sieves") sells its sets as variants.
+  assign set_option = product.options_by_name['Set']
+  assign set_variants = false
+  if set_option
+    assign set_variants = true
+  endif
+
+  # Otherwise each bundle is its own product, so checkout charges the bundle price.
   assign bundle_2 = section.settings.bundle_2
-  if bundle_2 == blank
-    assign bundle_2 = all_products['quadhome-5-blade-herb-scissors-2-pairs']
-  endif
   assign bundle_3 = section.settings.bundle_3
-  if bundle_3 == blank
-    assign bundle_3 = all_products['quadhome-5-blade-herb-scissors-3-pairs']
-  endif
+  unless set_variants
+    if bundle_2 == blank
+      assign bundle_2 = all_products['quadhome-5-blade-herb-scissors-2-pairs']
+    endif
+    if bundle_3 == blank
+      assign bundle_3 = all_products['quadhome-5-blade-herb-scissors-3-pairs']
+    endif
+  endunless
 
   assign hero_sizes = '(min-width: 1520px) 772px, (min-width: 750px) 50vw, 100vw'
   # Slide 1 is the selected colour. Every photo not tied to a colour follows it.
@@ -168,6 +177,10 @@
   <div class="kn-product__info">
     <h1 class="kn-heading">{{ product.title | escape }}</h1>
 
+    {%- if section.settings.tagline != blank -%}
+      <p class="kn-tagline">{{ section.settings.tagline | escape }}</p>
+    {%- endif -%}
+
     {%- assign rating_count = product.metafields.reviews.rating_count.value | default: 0 -%}
     {%- if rating_count > 0 -%}
       <p class="kn-rating">
@@ -198,6 +211,34 @@
       <fieldset class="kn-sets">
         <legend class="kn-sets__label">{{ section.settings.set_label | escape }}</legend>
         <div class="kn-sets__grid">
+          {%- if set_variants -%}
+          {%- for variant in product.variants -%}
+            {%- assign set_count = variant.title | split: ' ' | first | plus: 0 -%}
+            <label class="kn-set">
+              <input
+                type="radio"
+                name="kn-set"
+                value="{{ set_count }}"
+                data-set
+                form="kn-ui-{{ section.id }}"
+                {% if variant.id == current.id %}
+                  checked
+                {% endif %}
+              >
+              <span class="kn-set__card">
+                <span class="kn-set__name">{{ variant.title | escape }}</span>
+                <span class="kn-set__price">{{ variant.price | money }}</span>
+                <span class="kn-set__note">
+                  {%- if set_count > 1 -%}
+                    {{ variant.price | times: 1.0 | divided_by: set_count | round | money }} each
+                  {%- else -%}
+                    Single
+                  {%- endif -%}
+                </span>
+              </span>
+            </label>
+          {%- endfor -%}
+          {%- else -%}
           <label class="kn-set">
             <input type="radio" name="kn-set" value="1" data-set checked form="kn-ui-{{ section.id }}">
             <span class="kn-set__card">
@@ -230,8 +271,11 @@
               </label>
             {%- endif -%}
           {%- endfor -%}
+          {%- endif -%}
         </div>
-        {%- if request.design_mode and bundle_2 == blank or request.design_mode and bundle_3 == blank -%}
+        {%- assign bundles_missing = false -%}
+        {%- if bundle_2 == blank or bundle_3 == blank -%}{%- assign bundles_missing = true -%}{%- endif -%}
+        {%- if request.design_mode and bundles_missing and set_variants == false -%}
           <p class="kn-editor-note">
             Only visible in the editor: choose the 2-pair and 3-pair products in this section's settings to show their
             cards.
@@ -242,6 +286,7 @@
         {%- endif -%}
       </fieldset>
 
+      {%- unless set_variants -%}
       <div class="kn-options" data-single-only>
         {%- for option in product.options_with_values -%}
           {%- if option.name == color_option.name -%}
@@ -296,6 +341,7 @@
           </fieldset>
         {%- endfor -%}
       </div>
+      {%- endunless -%}
 
       <div class="kn-quantity">
         <label for="kn-quantity-{{ section.id }}" data-quantity-label>Quantity</label>
@@ -332,6 +378,7 @@
           <span data-add-label>
             {%- if current.available -%}
               {{- 'actions.add_to_cart' | t -}}
+              {%- if set_variants %} · {{ current.price | money | strip_html }}{% endif -%}
             {%- else -%}
               {{- 'content.product_badge_sold_out' | t -}}
             {%- endif -%}
@@ -344,7 +391,13 @@
     {%- comment -%} The pickers belong to this empty form so they are never posted to the cart. {%- endcomment -%}
     <form id="kn-ui-{{ section.id }}" hidden></form>
 
-    <div class="kn-shipping">{% render 'kitchenet-delivery' %}</div>
+    <div class="kn-shipping">
+      {%- render 'kitchenet-delivery',
+        free: section.settings.free_shipping,
+        processing: section.settings.processing,
+        transit: section.settings.transit
+      -%}
+    </div>
 
     {%- capture returns_page -%}{%- render 'quadhome-page-url', name: 'returns' -%}{%- endcapture -%}
     {%- assign returns_url = shop.refund_policy.url | default: returns_page -%}
@@ -357,6 +410,7 @@
       </p>
     {%- endif -%}
 
+    {%- if section.settings.description != blank or section.settings.story_heading != blank -%}
     <div class="kn-description">
       {{ section.settings.description }}
       {% render 'kitchenet-image',
@@ -368,6 +422,7 @@
       <h3 class="kn-heading">{{ section.settings.story_heading | escape }}</h3>
       {{ section.settings.story_text }}
     </div>
+    {%- endif -%}
 
     {%- if section.blocks.size > 0 -%}
       <div class="kn-faq">
@@ -412,6 +467,8 @@
         >
           {% render 'kitchenet-image', image: thumb_image, asset: thumb_asset, sizes: '52px' %}
         </div>
+      {%- else -%}
+        <div aria-hidden="true">{% render 'kitchenet-image', image: product.featured_image, sizes: '52px' %}</div>
       {%- endfor -%}
     </div>
     <div class="kn-sticky__text">
@@ -438,7 +495,24 @@
         "add": {{ 'actions.add_to_cart' | t | json }},
         "soldOut": {{ 'content.product_badge_sold_out' | t | json }}
       },
+      "setVariants": {{ set_variants }},
       "sets": [
+        {%- if set_variants -%}
+        {%- for variant in product.variants -%}
+          {
+            "count": {{ variant.title | split: ' ' | first | plus: 0 }},
+            "variants": [
+              {
+                "id": {{ variant.id }},
+                "title": {{ variant.title | json }},
+                "available": {{ variant.available }},
+                "price": {{ variant.price | money | strip_html | json }},
+                "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | strip_html | json }}{% else %}null{% endif %}
+              }
+            ]
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+        {%- else -%}
         {
           "count": 1,
           "variants": [
@@ -479,6 +553,7 @@
             }
           {%- endif -%}
         {%- endfor -%}
+        {%- endif -%}
       ]
     }
   </script>
@@ -722,6 +797,14 @@
   }
 
   /* Price and sets */
+  .kn-product .kn-tagline {
+    margin-block-start: 10px;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: var(--kn-muted);
+    text-wrap: pretty;
+  }
+
   .kn-product .kn-rating {
     margin-block-start: 8px;
     font-size: 0.875rem;
@@ -1146,7 +1229,12 @@
   "tag": "section",
   "enabled_on": { "templates": ["product"] },
   "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline" },
     { "type": "header", "content": "Sets" },
+    {
+      "type": "paragraph",
+      "content": "A product with an option named Set (1 sieve, 2 sieves) shows its own variants here. The two products below are then not used."
+    },
     { "type": "text", "id": "set_label", "label": "Label", "default": "Choose your set" },
     {
       "type": "product",
@@ -1171,6 +1259,20 @@
       "type": "paragraph",
       "content": "Delivery text follows the shopper's country. Edit it in Theme settings > Promotions and delivery."
     },
+    {
+      "type": "checkbox",
+      "id": "free_shipping",
+      "label": "Say \"Free standard shipping\"",
+      "info": "Turn on only when Settings > Shipping has a free rate for the countries you deliver to.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "processing",
+      "label": "Processing time",
+      "info": "With a transit time, replaces the delivery estimate."
+    },
+    { "type": "text", "id": "transit", "label": "Transit time" },
     {
       "type": "textarea",
       "id": "returns",

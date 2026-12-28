@@ -4,6 +4,10 @@
   The estimate comes from Theme settings > Promotions and delivery > Delivery estimates, one market per line
   ("US: Arrives in 5–13 business days"). Countries without a line get a neutral message, so the page never
   promises a price or a date that the store's shipping settings do not support.
+
+  @param {boolean} [free] - Say that standard shipping is free. Only for stores with a free rate.
+  @param {string} [processing] - Processing time. Together with transit it replaces the estimate.
+  @param {string} [transit] - Transit time.
 {% enddoc %}
 
 {%- capture shipping_page -%}{%- render 'quadhome-page-url', name: 'shipping' -%}{%- endcapture -%}
@@ -30,11 +34,19 @@
   <svg viewBox="0 0 20 20" width="22" height="22" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'truck' %}</svg>
   <div>
     <p class="kn-delivery__title">
-      Delivery
+      {% if free %}Free standard shipping{% else %}Delivery{% endif %}
       {%- if localization.country.name != blank %} to {{ localization.country.name | escape }}{% endif -%}
     </p>
+    {%- if processing != blank -%}
+      <p class="kn-delivery__text">Processing: {{ processing | escape }}</p>
+    {%- endif -%}
+    {%- if transit != blank -%}
+      <p class="kn-delivery__text">Transit: {{ transit | escape }}</p>
+    {%- endif -%}
     <p class="kn-delivery__text">
-      {% if estimate != blank -%}
+      {% if processing != blank or transit != blank -%}
+        {%- unless free -%}Shipping cost is shown at checkout, before you pay.{%- endunless -%}
+      {%- elsif estimate != blank -%}
         {{ estimate | escape }}
       {%- else -%}
         Shipping options and costs for your address are shown at checkout, before you pay.

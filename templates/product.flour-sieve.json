@@ -1,0 +1,155 @@
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "kitchenet-breadcrumbs",
+      "settings": {}
+    },
+    "main": {
+      "type": "kitchenet-product",
+      "blocks": {
+        "uses": {
+          "type": "question",
+          "settings": {
+            "question": "What can I dust with it?",
+            "answer": "<p>Flour, cocoa and powdered sugar.</p>"
+          }
+        },
+        "size": {
+          "type": "question",
+          "settings": {
+            "question": "What are the size and material?",
+            "answer": "<ul><li>Material: 304 stainless steel</li><li>Length: 18 cm (7.1 in)</li><li>Head: 5 cm (2 in) across</li></ul>"
+          }
+        },
+        "included": {
+          "type": "question",
+          "settings": {
+            "question": "What's included?",
+            "answer": "<p>One, two or three flour duster sieves, depending on the set you choose.</p>"
+          }
+        },
+        "clean": {
+          "type": "question",
+          "settings": {
+            "question": "How do I clean it?",
+            "answer": "<p>Squeeze the handle to open the head and rinse both halves. Let it dry fully before you refill it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "uses",
+        "size",
+        "included",
+        "clean"
+      ],
+      "settings": {
+        "tagline": "A fine dusting of flour, exactly where the dough is sticking.",
+        "set_label": "Choose your set",
+        "set_help": "One each for flour, cocoa and powdered sugar.",
+        "free_shipping": false,
+        "processing": "1–3 business days",
+        "transit": "5–13 business days",
+        "description": "",
+        "story_heading": "",
+        "story_text": ""
+      }
+    },
+    "features": {
+      "type": "kitchenet-features",
+      "blocks": {
+        "use": {
+          "type": "feature",
+          "settings": {
+            "icon": "serving_dish",
+            "heading": "How to use",
+            "text": "Dough sticking? Keep one hand on the rolling pin. Squeeze the handle to open, scoop flour with the solid half and release to close. Turn the perforated side down and shake lightly."
+          }
+        },
+        "precision": {
+          "type": "feature",
+          "settings": {
+            "icon": "map_pin",
+            "heading": "Precision",
+            "text": "The 5 cm head flours only the spot that needs it, from a pastry edge to the middle of the dough. It is just as handy for powdered sugar on waffles or cocoa on tiramisu."
+          }
+        },
+        "spec": {
+          "type": "feature",
+          "settings": {
+            "icon": "ruler",
+            "heading": "Details",
+            "text": "304 stainless steel. 18 cm long with a 5 cm head (7.1 × 2 in). Open it to rinse, and dry it fully before refilling."
+          }
+        }
+      },
+      "block_order": [
+        "use",
+        "precision",
+        "spec"
+      ],
+      "settings": {
+        "heading": "Scoop. Close. Dust."
+      }
+    },
+    "videos": {
+      "type": "kitchenet-videos",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "label": "Flour duster sieve demonstration 1",
+            "fallback_photo": "none",
+            "theme_video": "none"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "label": "Flour duster sieve demonstration 2",
+            "fallback_photo": "none",
+            "theme_video": "none"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "label": "Flour duster sieve demonstration 3",
+            "fallback_photo": "none",
+            "theme_video": "none"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "heading": "See it in action",
+        "text": "",
+        "hide_empty": true
+      }
+    },
+    "reviews": {
+      "type": "kitchenet-reviews",
+      "settings": {
+        "heading": "Customer reviews"
+      }
+    },
+    "recent": {
+      "type": "kitchenet-recently-viewed",
+      "settings": {
+        "heading": "Recently viewed",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "features",
+    "videos",
+    "reviews",
+    "recent"
+  ]
+}

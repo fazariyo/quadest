@@ -1,13 +1,39 @@
 {% render 'kitchenet-base' %}
 
+{%- liquid
+  # With "Hide until videos are added", customers only see blocks that have a video.
+  assign only_videos = false
+  if section.settings.hide_empty and request.design_mode == false
+    assign only_videos = true
+  endif
+  assign shown = 0
+  for block in section.blocks
+    assign has_video = false
+    if block.settings.video != blank
+      assign has_video = true
+    elsif block.settings.theme_video != blank and block.settings.theme_video != 'none'
+      assign has_video = true
+    endif
+    if has_video or only_videos == false
+      assign shown = shown | plus: 1
+    endif
+  endfor
+-%}
+{%- if shown > 0 -%}
+
 <script src="{{ 'kitchenet-videos.js' | asset_url }}" type="module"></script>
 
 <kitchenet-videos class="kn kn-videos">
   <h2 class="kn-videos__heading">{{ section.settings.heading | escape }}</h2>
-  <p class="kn-videos__text">{{ section.settings.text | escape }}</p>
+  {%- if section.settings.text != blank -%}
+    <p class="kn-videos__text">{{ section.settings.text | escape }}</p>
+  {%- endif -%}
 
   <div class="kn-videos__track" data-track tabindex="0" role="group" aria-label="{{ section.settings.heading | escape }}">
     {%- for block in section.blocks -%}
+      {%- if only_videos and block.settings.video == blank -%}
+        {%- if block.settings.theme_video == blank or block.settings.theme_video == 'none' -%}{%- continue -%}{%- endif -%}
+      {%- endif -%}
       <div class="kn-videos__item" {{ block.shopify_attributes }}>
         {%- liquid
           # Plays once it scrolls into view (kitchenet-videos.js), so it never slows the page down.
@@ -38,6 +64,8 @@
                 assign fallback_asset = 'hf_20261214_125432_e6025e7e-6418-4565-bc00-1f9912b74f3a.jpg'
               when 'red-pepper'
                 assign fallback_asset = '2fa95638-42f3-4425-9862-2b2cd9dc7eff.jpg'
+              when 'none'
+                assign fallback_asset = ''
               else
                 assign fallback_asset = 'f0e8ee1f-c649-48ab-94ed-33b915149e7d.jpg'
             endcase
@@ -51,14 +79,14 @@
     {%- endfor -%}
   </div>
 
-  {%- if section.blocks.size > 1 -%}
+  {%- if shown > 1 -%}
     <div class="kn-dots kn-videos__dots">
-      {%- for block in section.blocks -%}
+      {%- for i in (1..shown) -%}
         <button
           type="button"
           class="kn-dot"
           data-dot="{{ forloop.index0 }}"
-          aria-label="Show video {{ forloop.index }} of {{ section.blocks.size }}"
+          aria-label="Show video {{ i }} of {{ shown }}"
           {% if forloop.first %}
             aria-current="true"
           {% endif %}
@@ -67,6 +95,7 @@
     </div>
   {%- endif -%}
 </kitchenet-videos>
+{%- endif -%}
 
 {% stylesheet %}
   .kn-videos {
@@ -81,6 +110,10 @@
     font-size: 1.8375rem;
     font-weight: 400;
     line-height: 1.1;
+  }
+
+  .kn-videos__heading + .kn-videos__track {
+    margin-block-start: 24px;
   }
 
   .kn-videos__text {
@@ -179,6 +212,13 @@
       "id": "text",
       "label": "Text",
       "default": "See how easy it is to add fresh ingredients to your everyday meals."
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_empty",
+      "label": "Hide until videos are added",
+      "info": "Customers only see the blocks that have a video.",
+      "default": false
     }
   ],
   "blocks": [
@@ -207,7 +247,8 @@
           "options": [
             { "value": "spring-onions", "label": "Spring onions" },
             { "value": "red-pepper", "label": "Red pepper" },
-            { "value": "green-scissors", "label": "Green scissors" }
+            { "value": "green-scissors", "label": "Green scissors" },
+            { "value": "none", "label": "None" }
           ],
           "default": "spring-onions"
         }

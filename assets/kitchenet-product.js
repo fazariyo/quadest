@@ -2,11 +2,11 @@ import { CartLinesUpdateEvent, CartErrorEvent } from '@shopify/events';
 import { fetchConfig } from '@theme/utilities';
 
 /**
- * Product page for the Kitchenet scissors: gallery, set picker, colour controls,
- * sticky quick-add bar and add to cart.
+ * Product page: gallery, set picker, colour controls, sticky quick-add bar and add to cart.
  *
- * Every set (1, 2 or 3 pairs) is a real Shopify product. This element only decides which
- * variant ID is submitted, so the cart always charges the price set in the admin.
+ * Every set is a real Shopify product (scissors) or variant (products with a "Set" option).
+ * This element only decides which variant ID is submitted, so the cart always charges the
+ * price set in the admin.
  */
 class KitchenetProduct extends HTMLElement {
   /** @type {AbortController | undefined} */
@@ -136,6 +136,7 @@ class KitchenetProduct extends HTMLElement {
   get #variant() {
     const set = this.data.sets.find((item) => item.count === this.#count);
     if (!set) return undefined;
+    if (this.data.setVariants) return set.variants[0];
     if (set.count === 1) {
       return set.variants.find((variant) => variant.color === this.#color) ?? set.variants[0];
     }
@@ -151,32 +152,39 @@ class KitchenetProduct extends HTMLElement {
   #onChange = (event) => {
     if (event.target.matches('[data-color]')) {
       this.#goTo(0);
-      const variant = this.#variant;
-      if (variant && !window.Shopify?.designMode) {
-        const url = new URL(window.location.href);
-        url.searchParams.set('variant', variant.id);
-        history.replaceState(history.state, '', url);
-      }
+      this.#rememberVariant();
     }
+    if (this.data.setVariants && event.target.matches('[data-set]')) this.#rememberVariant();
     if (event.target === this.quantityInput) this.quantityInput.value = String(this.#quantity);
     if (event.target.matches('[data-color], [data-set], [data-pair] input')) this.#update();
   };
 
+  /** Keep the choice in the address, so reloading or sharing the page shows the same variant. */
+  #rememberVariant() {
+    const variant = this.#variant;
+    if (!variant || window.Shopify?.designMode) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('variant', variant.id);
+    history.replaceState(history.state, '', url);
+  }
+
   #update() {
     const count = this.#count;
-    const bundle = count > 1;
+    const { setVariants } = this.data;
+    const bundle = count > 1 && !setVariants;
     const variant = this.#variant;
     const available = Boolean(variant?.available);
 
     for (const element of this.#all('[data-single-only]')) element.hidden = bundle;
-    this.#one('[data-pairs]').hidden = !bundle;
+    const pairs = this.#one('[data-pairs]');
+    if (pairs) pairs.hidden = !bundle;
     this.#all('[data-pair]').forEach((pair, index) => (pair.hidden = index >= count));
 
     this.#all('[data-hero]').forEach((hero) => (hero.hidden = hero.dataset.hero !== this.#color));
     this.#all('[data-sticky-image]').forEach((image) => (image.hidden = image.dataset.stickyImage !== this.#color));
 
     this.#refreshThumbs();
-    this.#one('[data-quantity-label]').textContent = bundle ? 'Number of sets' : 'Quantity';
+    this.#one('[data-quantity-label]').textContent = count > 1 ? 'Number of sets' : 'Quantity';
 
     if (variant) this.idInput.value = variant.id;
     this.mainButton.disabled = !available;
@@ -185,6 +193,7 @@ class KitchenetProduct extends HTMLElement {
     const price = variant?.price ?? '';
     let label = this.data.labels.add;
     if (!available) label = this.data.labels.soldOut;
+    else if (setVariants) label = `${label} · ${price}`;
     else if (bundle) label = `Add ${count} pairs to cart · ${price}`;
     this.#one('[data-add-label]').textContent = label;
     this.#one('[data-sticky-label]').textContent = available ? this.data.labels.add : this.data.labels.soldOut;

@@ -29,6 +29,13 @@ The home page shop lists every active product by itself. Its category buttons co
 
 The 2-pair and 3-pair scissors are **Unlisted**: they are sold through the pack choice on the scissors page and stay out of the shop and search. Do not set them to Draft or delete them, or the pack choice stops working.
 
+## Flour Duster Sieve
+
+The sieve uses the `flour-sieve` product template. Its sets are variants of one product: the option is named **Set** and each value starts with the number of sieves (`2 sieves`). Change prices on the variants; the page works out the price per sieve.
+
+- **Videos:** in the theme editor, open the sieve page and choose a video in each block of "See it in action". Customers do not see the section until a video is added.
+- **Free shipping:** once Settings > Shipping has a free rate, tick "Say Free standard shipping" in the product section.
+
 ## Photos
 
 The seven `quadhome-*` photos in Content > Files are from StockSnap under the CC0 licence (free for commercial use, no credit needed).
